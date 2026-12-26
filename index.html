@@ -81,6 +81,11 @@ a.hoja{display:block;color:inherit;text-decoration:none}
 button.fila{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}.fila .tx{flex:1;min-width:0}
 select{width:100%;font:inherit;font-weight:600;color:var(--t);background:var(--hoja);border:2px solid var(--m);border-radius:12px;padding:12px;min-height:54px}
 .pasos{padding-left:24px}.pasos li{margin:0 0 8px}
+
+.dicha{font-size:27px;line-height:1.5}.dicha .si{color:var(--bien)}
+.nose{background:none;border:0;padding:0 2px;font:inherit;color:var(--mal);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;cursor:pointer}
+.mic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:150px;height:150px;margin:22px auto 14px;border-radius:50%;background:var(--b);color:var(--bt);border:0;font-weight:700;cursor:pointer}.mic svg{width:56px;height:56px}
+.mic.oyendo{background:var(--k);color:var(--t);outline:4px solid var(--t);outline-offset:5px}
 </style></head><body>
 <div id="app">
 <div class="barra" id="barra" hidden><button class="ay" id="salir">Salir</button><div class="pista" role="progressbar" aria-label="Avance de la sesión" aria-valuemin="0" aria-valuemax="100"><i></i></div><button class="bi" id="mudo" type="button"></button><button class="ay" id="ver">Figuras</button></div>
@@ -106,6 +111,7 @@ n:'<circle cx="12" cy="12" r="8"/><path d="M6.4 6.4l11.2 11.2"/>',
 o:'<path d="M4 7.800 12 4l8 3.800v8.400L12 20l-8-3.800zM4 7.800l8 3.800 8-3.800M12 11.600V20"/>',
 x:'<path d="M12 21c4.400-4.400 6.400-7.400 6.400-10.400a6.400 6.400 0 1 0-12.800 0C5.600 13.600 7.600 16.600 12 21z"/><circle cx="12" cy="10.500" r="2.200"/>',
 voz:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.200"/>',
 mudo:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M16 9.500l5 5M21 9.500l-5 5"/>',
 c:'<rect x="2.500" y="8.500" width="11" height="7" rx="3.500"/><rect x="10.500" y="8.500" width="11" height="7" rx="3.500"/>',
 hoy:'<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>',
@@ -156,12 +162,12 @@ const VACIAS='el la los las un una de del en para por a al y o con sin que se'.s
 const parecidas=(a,b)=>{const A=trozos(a);return trozos(b).some(w=>A.includes(w))};
 
 /* ---------- estado guardado ---------- */
-const RITMOS=[5,10,15],CL='ingles-v2',vacio=()=>({v:2,c:{},dias:[],moldes:0,finanzas:false,ritmo:5,quita:[],audio:{auto:true,oir:true,lento:false,voz:''},ses:null});
+const RITMOS=[5,10,15],CL='ingles-v2',vacio=()=>({v:2,c:{},dias:[],moldes:0,finanzas:false,ritmo:5,quita:[],audio:{auto:true,oir:true,lento:false,voz:'',hablar:false,acepto:false},ses:null});
 let E=vacio();
 const valida=g=>{
   if(!g||g.v!==2||typeof g.c!=='object'||!g.c||!Array.isArray(g.dias))return null;
   const n=vacio();for(const[k,c]of Object.entries(g.c))if(I[k]&&c&&['s','d','r','l','u','v','nace'].every(x=>Number.isFinite(c[x]))&&c.s>0)n.c[k]={s:c.s,d:c.d,r:c.r,l:c.l,u:c.u,v:c.v,nace:c.nace};
-  n.dias=[...new Set(g.dias.filter(Number.isInteger))].sort((a,b)=>a-b);n.moldes=Math.min(D.moldes.length,Math.max(0,g.moldes|0));n.finanzas=!!g.finanzas;n.ritmo=RITMOS.includes(g.ritmo)?g.ritmo:5;if(g.audio&&typeof g.audio==='object'){for(const k of ['auto','oir','lento'])if(typeof g.audio[k]==='boolean')n.audio[k]=g.audio[k];if(typeof g.audio.voz==='string')n.audio.voz=g.audio.voz}
+  n.dias=[...new Set(g.dias.filter(Number.isInteger))].sort((a,b)=>a-b);n.moldes=Math.min(D.moldes.length,Math.max(0,g.moldes|0));n.finanzas=!!g.finanzas;n.ritmo=RITMOS.includes(g.ritmo)?g.ritmo:5;if(g.audio&&typeof g.audio==='object'){for(const k of ['auto','oir','lento','hablar','acepto'])if(typeof g.audio[k]==='boolean')n.audio[k]=g.audio[k];if(typeof g.audio.voz==='string')n.audio.voz=g.audio.voz}
   n.quita=Array.isArray(g.quita)?[...new Set(g.quita.filter(id=>I[id]))]:[];
   const s=g.ses;if(s&&Array.isArray(s.pasos)&&s.pasos.length&&s.pasos.every(p=>p&&P[p.t]&&(!p.id||I[p.id])&&(p.t!=='molde'||D.moldes[p.m]))&&s.i>=0&&s.i<s.pasos.length&&s.pasos[s.i].t!=='fin')n.ses=s;
   return n;
@@ -196,7 +202,7 @@ const LEE={close:'to close',live:'to live',use:'to use',record:'to record',minut
 const lee=s=>LEE[s]||s.replace(' / ',', ');
 let turno=0,vivas=[],relojVoz=0,boton=null;
 const apaga=()=>{if(boton)boton.classList.remove('suena');boton=null};
-const calla=()=>{turno++;clearTimeout(relojVoz);apaga();vivas=[];if(hayVoz)speechSynthesis.cancel()};
+const calla=()=>{turno++;clearTimeout(relojVoz);apaga();vivas=[];if(hayVoz)speechSynthesis.cancel();corta()};
 function sinVoz(){if(!$('nv'))$('m').insertAdjacentHTML('beforeend','<p id="nv" class="nota">La voz no ha sonado. Espera un momento o mira <a href="#/escuchar">cómo arreglarlo</a>.</p>')}
 function dice(t,lento,b){
   if(!hayVoz)return;calla();const yo=turno;boton=b||null;if(b)b.classList.add('suena');
@@ -214,8 +220,43 @@ const oir=(t,c='')=>hayVoz?`<div class="oir ${c}"><button type="button" class="b
 const oirI=t=>hayVoz?`<button type="button" class="bi" data-oye="${esc(t)}" aria-label="Escuchar: ${esc(t)}">${fig('voz')}</button>`:'';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-oye]');if(b)dice(b.dataset.oye,!!b.dataset.lento,b)});
 /* lo que se oye en cada paso */
-const textoDe=(p,x)=>x.modo==='palabra'?x.ej:x.modo==='verbo'?plano(x.ejemplos[p.t==='arma'||p.t==='oye'?1:p.e??1][0]):x.en;
+const textoDe=(p,x)=>x.modo==='palabra'?x.ej:x.modo==='verbo'?plano(x.ejemplos[p.t==='arma'||p.t==='oye'||p.t==='habla'?1:p.e??1][0]):x.en;
 const suena=p=>{const x=I[p.id],t=textoDe(p,x);if(p.t==='oye'||!hayVoz)return;if(!$('m').querySelector('.oir'))$('m').insertAdjacentHTML('beforeend',oir(t));if(E.audio.auto)dice(t)};
+
+/* ---------- hablar: reconocimiento de voz del teléfono ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,hayMicro=!!SR;
+let rec=null;
+function corta(){if(rec){const r=rec;rec=null;try{r.abort()}catch(e){}}}
+function escuchame(cb){
+  calla();const r=new SR();rec=r;let res=null,err='',ya=false;
+  r.lang='en-US';r.interimResults=false;r.continuous=false;r.maxAlternatives=5;
+  const tope=setTimeout(()=>{try{r.stop()}catch(e){}},12000);
+  const fin=()=>{if(ya)return;ya=true;clearTimeout(tope);const mio=rec===r;if(mio)rec=null;cb(res,mio?err||(res?'':'no-speech'):'aborted')};
+  r.onresult=e=>{const R=[...e.results].map(x=>[...x].map(a=>a.transcript)),o=[];for(let k=0;k<5;k++)o.push(R.map(x=>x[k]||x[0]).join(' '));res=[...new Set([...o,...R.flat()])].filter(z=>z.trim());if(!res.length)res=null};
+  r.onerror=e=>{err=res?'':e.error};r.onend=fin;
+  try{r.start()}catch(e){err='start';fin()}
+}
+/* suenan igual: el teléfono puede escribir cualquiera de las dos */
+const IGUAL={};'to two too|for four|by buy bye|right write|hear here|there their|know no|see sea|meet meat|wear where|week weak|son sun|our hour|read red|sale sail|wait weight|pair pear|mail male|flower flour|piece peace|one won|eight ate|new knew|aisle isle|break brake|sell cell|check cheque|fare fair|plane plain|night knight|weather whether|steak stake|board bored|sweet suite|loan lone|whole hole|would wood|cent sent scent|tea tee|ana anna|okay ok|theater theatre|color colour|center centre|traveled travelled|principal principle|your youre'.split('|').forEach(g=>{const[a,...o]=g.split(' ');o.forEach(z=>IGUAL[z]=a)});
+const CORTAS={"i'll":'i will',"we'll":'we will',"you'll":'you will',"it'll":'it will',"i've":'i have',"we've":'we have',"how's":'how is',"who's":'who is',"there's":'there is',"he's":'he is',"she's":'she is',"won't":'will not',"couldn't":'could not',"shouldn't":'should not',"wouldn't":'would not',"weren't":'were not',"haven't":'have not',"we'd":'we would',"you'd":'you would'},ORDI={'1st':'first','2nd':'second','3rd':'third','4th':'fourth','5th':'fifth','6th':'sixth','7th':'seventh','8th':'eighth','9th':'ninth','10th':'tenth','21st':'twenty first'};
+const habl=s=>norm(s.toLowerCase().replace(/[’`´‘]/g,"'").replace(/(\d),(?=\d{3})/g,'$1').replace(/\$(\d+)(?:\.(\d\d))?/g,(_,a,b)=>letras(+a)+(a==='1'?' dollar':' dollars')+(b&&+b?' '+letras(+b):'')).replace(/(\d+):00\b/g,'$1').replace(/%/g,' percent').replace(/\b\d+(st|nd|rd|th)\b/g,z=>ORDI[z]||z).replace(/[a-z]+'[a-z]+/g,z=>CORTAS[z]||z)).split(' ').filter(Boolean).map(w=>IGUAL[w]||w);
+/* compara lo dicho con la frase: qué palabras se entendieron */
+function evalua(meta,oidas){
+  const pal=meta.split(' ').map(w=>({w,t:habl(w)})),T=pal.flatMap(q=>q.t);let mejor=null;
+  for(const o of oidas){
+    let A=habl(o);
+    for(let k=0;k<A.length-1;k++)if(!T.includes(A[k])&&T.includes(A[k]+A[k+1]))A.splice(k,2,A[k]+A[k+1]);
+    A=A.flatMap(a=>{if(T.includes(a))return[a];const k=T.findIndex((z,i)=>T[i+1]&&z+T[i+1]===a);return k<0?[a]:[T[k],T[k+1]]});
+    const n=T.length,m=A.length,L=Array.from({length:n+1},()=>Array(m+1).fill(0));
+    for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=T[i]===A[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+    const si=new Set();for(let i=0,j=0;i<n&&j<m;)if(T[i]===A[j]){si.add(i);i++;j++}else L[i+1][j]>=L[i][j+1]?i++:j++;
+    if(!mejor||si.size>mejor.si.size)mejor={si,A,o};
+  }
+  let k=0;const palabras=pal.map(q=>{const ok=q.t.every((_,i)=>mejor.si.has(k+i));k+=q.t.length;return{w:q.w,ok}});
+  const faltan=T.filter((_,i)=>!mejor.si.has(i)),leve=z=>['a','an','the'].includes(z)||mejor.A.includes(z+'s')||z.endsWith('s')&&mejor.A.includes(z.slice(0,-1)),graves=faltan.filter(z=>!leve(z)).length;
+  return{palabras,oida:mejor.o,bien:!faltan.includes('not')&&graves<=(T.length>=7?1:0)&&faltan.length<=Math.max(1,Math.floor(T.length/4))};
+}
+const MICERR={'not-allowed':'El micrófono está bloqueado. En los ajustes del teléfono, permite el micrófono para esta app y para Chrome.','service-not-allowed':'El teléfono no dejó usar el reconocimiento de voz. Revisa que la app de Google y Chrome tengan permiso de micrófono.','network':'Para hablar se necesita internet. Revisa tu conexión.','no-speech':'No te oí. Acércate el teléfono y habla después de tocar el botón.','audio-capture':'El teléfono no encontró el micrófono, o lo está usando otra app.','language-not-supported':'El reconocimiento de tu teléfono no tiene inglés de Estados Unidos.'};
 
 /* ---------- armar sesiones ---------- */
 const tope=()=>E.ritmo*4;
@@ -239,6 +280,7 @@ function crea(viejas,nuevas,tipo,volver){
   let fin=mezcla(nuevas);if(fin.length>1&&fin[0]===nuevas[nuevas.length-1])fin.push(fin.shift());
   fin.forEach(id=>p.push(recuerda(id)));
   if(tipo==='dia'&&hayVoz&&E.audio.oir)mezcla([...viejas,...nuevas].filter(id=>I[id].modo!=='numero')).slice(0,4).forEach(id=>p.push({t:'oye',id,m:(E.c[id]?.r||0)>1?'dicta':'elige'}));
+  if(tipo==='dia'&&hayMicro&&E.audio.hablar&&E.audio.acepto&&navigator.onLine){const ya=p.filter(q=>q.t==='oye').map(q=>q.id),l=mezcla([...viejas,...nuevas].filter(id=>I[id].modo!=='numero'));l.sort((a,b)=>ya.includes(a)-ya.includes(b)).slice(0,3).forEach(id=>p.push({t:'habla',id}))}
   p.push({t:'fin'});
   E.ses={pasos:p,i:0,ok:0,tot:0,mal:[],tipo,volver:volver||'#/',nuevas:nuevas.length,viejas:viejas.length};guarda();ve('#/sesion');
 }
@@ -254,6 +296,11 @@ function siLibre(ir){
 function practicaOir(frases){
   const l=activos().filter(id=>frases?['verbo','pregunta'].includes(I[id].modo):I[id].modo==='palabra'),ya=mezcla(l.filter(id=>E.c[id])).slice(0,8),ids=[...ya,...elige(300).filter(id=>l.includes(id)).slice(0,8-ya.length)];
   siLibre(()=>{E.ses={pasos:[...ids.map((id,k)=>({t:'oye',id,m:E.c[id]&&k%2?'dicta':'elige'})),{t:'fin'}],i:0,ok:0,tot:0,mal:[],tipo:'oir',volver:'#/escuchar',nuevas:0,viejas:0};guarda();ve('#/sesion')});
+}
+function practicaHablar(ids,volver){
+  if(!E.audio.acepto)return ve('#/hablar');
+  ids=ids.filter(id=>!E.quita.includes(id)||ids.length===1);const ya=mezcla(ids.filter(id=>E.c[id])).slice(0,6),l=[...ya,...ids.filter(id=>!E.c[id]).slice(0,6-ya.length)];
+  siLibre(()=>{E.ses={pasos:[...l.map(id=>({t:'habla',id})),{t:'fin'}],i:0,ok:0,tot:0,mal:[],dichas:0,tipo:'hablar',volver:volver||'#/hablar',nuevas:0,viejas:0};guarda();ve('#/sesion')});
 }
 function califica(paso,g){
   const s=E.ses;if(paso.hecho)return;paso.hecho=1;
@@ -296,6 +343,7 @@ const filaPreg=id=>{const x=I[id],f=x.frase||x.ejemplos[1][0],e=x.frase?x.es:x.e
 const semana=()=>{const h=hoy(),d=(h+3)%7,L='LMMJVSD';return`<ul class="sem" aria-label="Esta semana">${[...L].map((l,k)=>{const x=h-d+k,s=E.dias.includes(x);return`<li class="${x===h?'hoy':''}">${l}<span hidden>${s?' hecho':''}</span>${s?fig('visto'):''}</li>`}).join('')}</ul>`};
 const racha=()=>{let h=hoy(),n=0;if(!E.dias.includes(h))h--;while(E.dias.includes(h)){n++;h--}return n};
 let busq='';
+const mezclaNuevas=l=>[...l.filter(id=>E.c[id]),...mezcla(l.filter(id=>!E.c[id]))];
 const cuenta=ids=>ids.filter(id=>E.c[id]).length;
 const V={
 hoy(){
@@ -315,7 +363,7 @@ hoy(){
 },
 temas(){
   const t=(ids)=>`${cuenta(ids)} de ${ids.length} aprendidos`,sv=SIT.flatMap(s=>[...s.palabras,...s.preguntas]);
-  muestra(`<h1>Temas</h1><label class="t" for="bu">Buscar en inglés o español</label><input type="text" id="bu" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><div id="res" role="status"></div><ul class="lista" id="tl">${fila('#/verbos',fig('v'),'Verbos',t(ORD.v))}${fila('#/conectores',fig('c'),'Conectores',t(ORD.c))}${fila('#/situaciones',fig('x'),'Situaciones',t([...new Set(sv)]))}${fila('#/numeros',fig('num'),'Números',t(ORD.n))}${fila('#/finanzas',fig('fin'),'Finanzas',t(ORD.f))}${hayVoz?fila('#/escuchar',fig('voz'),'Escuchar','Practicar el oído y ajustar la voz'):''}${fila('#/moldes',fig('k'),'Figuras y moldes','Cómo se arma una frase')}</ul>`);
+  muestra(`<h1>Temas</h1><label class="t" for="bu">Buscar en inglés o español</label><input type="text" id="bu" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><div id="res" role="status"></div><ul class="lista" id="tl">${fila('#/verbos',fig('v'),'Verbos',t(ORD.v))}${fila('#/conectores',fig('c'),'Conectores',t(ORD.c))}${fila('#/situaciones',fig('x'),'Situaciones',t([...new Set(sv)]))}${fila('#/numeros',fig('num'),'Números',t(ORD.n))}${fila('#/finanzas',fig('fin'),'Finanzas',t(ORD.f))}${hayVoz?fila('#/escuchar',fig('voz'),'Escuchar','Practicar el oído y ajustar la voz'):''}${hayMicro?fila('#/hablar',fig('mic'),'Hablar','Dices una frase y ves si se entendió'):''}${fila('#/moldes',fig('k'),'Figuras y moldes','Cómo se arma una frase')}</ul>`);
   const sin=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const busca=()=>{const q=sin($('bu').value.trim());busq=$('bu').value;$('tl').hidden=!!q;if(!q)return void($('res').innerHTML='');
     const pu=id=>{const x=I[id],c=[x.en,x.num||'',...(x.es||'').split(/[,(]/)].map(z=>sin(z).trim());return c.includes(q)?0:c.some(z=>z.startsWith(q))?1:c.some(z=>(' '+z).includes(' '+q))?2:c.some(z=>q.length>2&&z.includes(q))?3:9};
@@ -327,13 +375,13 @@ ver(a){
   const x=I[a];if(!x)return ve('#/temas');if(x.t==='v')return ve(liga(a));
   const v=x.t==='p'||x.t==='q'?['#/situacion/'+x.g,SIT[x.g].n]:x.t==='f'?['#/finanzas','Finanzas']:x.t==='n'?['#/numeros','Números']:['#/conectores','Conectores'];
   muestra(`${volver(...v)}${x.figura?`<div class="dib" aria-hidden="true">${x.figura}</div>`:''}${x.modo==='pregunta'?`<h1>${x.es}</h1>${frase(x.frase)}${oir(x.en)}`:x.modo==='numero'?`<h1 class="verbo">${x.num}</h1><p class="es" lang="en" style="margin-top:14px">${x.en}</p>${oir(x.en)}<p class="nota">${x.nota}</p>`:`<h1 class="verbo" lang="en">${x.en} ${oirI(x.en)}</h1><p>${x.es}${x.reg?` <span class="tag">(${x.reg.toLowerCase()})</span>`:''}</p><p class="ej" lang="en">${hueco(x,1)}</p><p class="m">${x.ejes}</p>${oir(x.ej)}${x.ojo?`<p class="nota">${x.ojo}</p>`:''}`}<p>${badge(a)}</p>${quitar(a)}`);
-  conQuitar(a,()=>V.ver(a));acciones([['Practicar',()=>practica([a])]]);
+  conQuitar(a,()=>V.ver(a));acciones([...(hayMicro&&x.modo!=='numero'?[['Decirla',()=>practicaHablar([a],location.hash),1]]:[]),['Practicar',()=>practica([a])]]);
 },
 verbos(){muestra(`${volver('#/temas','Temas')}<h1>Verbos</h1><ul class="lista">${ORD.v.map(id=>fila('#/verbo/'+encodeURIComponent(I[id].en),I[id].figura,`<span lang="en">${I[id].en}</span>`,I[id].es,badge(id))).join('')}</ul>`)},
 verbo(a){
   const x=I['v:'+a];if(!x)return ve('#/verbos');
   muestra(`${volver('#/verbos','Verbos')}<div class="dib" aria-hidden="true">${x.figura}</div><h1 class="verbo" lang="en">${x.en} ${oirI(x.en)}</h1><p>${x.es}<br><span class="m">Pasado: <b lang="en">${x.pasado}</b></span> ${oirI(x.en==='read'?'red':x.pasado)}</p>${['Afirmar','Preguntar','Negar'].map((n,k)=>`<h2>${n}</h2>${frase(x.ejemplos[k][0])}<p>${x.ejemplos[k][1]}</p>${oir(plano(x.ejemplos[k][0]))}`).join('')}${x.ojo?`<p class="nota">${x.ojo}</p>`:''}${quitar(x.id)}`);
-  conQuitar(x.id,()=>V.verbo(a));acciones([['Practicar',()=>practica([x.id])]]);
+  conQuitar(x.id,()=>V.verbo(a));acciones([...(hayMicro?[['Decirlo',()=>practicaHablar([x.id],location.hash),1]]:[]),['Practicar',()=>practica([x.id])]]);
 },
 conectores(){
   muestra(`${volver('#/temas','Temas')}<h1>Conectores</h1><p>La misma idea, en versión formal y cotidiana.</p>${D.conectores.map(c=>`<div class="hoja"><b>${c.es}</b><div class="dos">${['formal','informal'].map(r=>`<div><span class="tag">${r==='formal'?'Formal':'Cotidiano'} · ${ETI[estado('c:'+c[r])]}</span><div class="es" lang="en">${c[r]}</div><div lang="en">${c['ej_'+r]} ${oirI(c['ej_'+r])}</div></div>`).join('')}</div><p class="m" style="margin:10px 0">${c.ej_es}</p><p class="ch" style="margin:0">${c.ojo}</p></div>`).join('')}`);
@@ -362,6 +410,19 @@ escuchar(){
   $('m').onclick=e=>{const p=e.target.closest('[data-p]'),z=e.target.closest('[data-v]');if(z){E.audio.lento=z.dataset.v==='1';guarda();vel();dice('Hello! Where is the station?')}else if(p)p.dataset.p==='2'?ve('#/cifras/oir'):practicaOir(p.dataset.p==='1')};
   if($('vz'))$('vz').onchange=e=>{E.audio.voz=e.target.value;guarda();dice('Hello! Where is the station?')};
   $('au').onchange=e=>{E.audio.auto=e.target.checked;guarda()};$('oi').onchange=e=>{E.audio.oir=e.target.checked;guarda()};
+},
+hablar(){
+  const cab=`${volver('#/temas','Temas')}<h1>Hablar</h1>`;
+  if(!hayMicro)return void muestra(`${cab}<p>Este navegador no reconoce la voz. Abre la app con Chrome.</p>`);
+  if(!E.audio.acepto){
+    muestra(`${cab}<p>Lees una frase en voz alta y la app te muestra qué palabras se entendieron. No pone nota de pronunciación.</p><p class="nota">Tu voz se envía al servicio de voz del navegador, que en Chrome es de Google, para convertirla en texto. Esta app no la graba ni la guarda.</p><p>Necesita internet. La primera vez, el teléfono te pedirá permiso para usar el micrófono.</p>`);
+    return void acciones([['Entendido, activar',()=>{E.audio.acepto=true;E.audio.hablar=true;guarda();rutea()}]]);
+  }
+  const frases=()=>activos().filter(id=>['verbo','pregunta'].includes(I[id].modo));
+  muestra(`${cab}<ul class="lista"><li><button class="fila" data-h="m"><span class="e">${fig('mic')}</span><span class="tx"><b>Mis frases</b><span class="m ch">Seis frases, primero las que ya conoces</span></span></button></li></ul><h2>Por situación</h2><ul class="lista">${SIT.map((z,k)=>`<li><button class="fila" data-h="${k}"><span class="e" aria-hidden="true">${z.figura}</span><span class="tx"><b>${z.n}</b></span></button></li>`).join('')}</ul><h2>Ajustes</h2><label class="sw"><input type="checkbox" id="ha" ${E.audio.hablar?'checked':''}>Incluir hablar en mi sesión diaria</label><p class="m ch">Tu voz pasa por el servicio de voz del navegador. Esta app no la guarda.</p><button class="lig" id="noac">Desactivar el micrófono en la app</button>`);
+  $('m').onclick=e=>{const b=e.target.closest('[data-h]');if(b)practicaHablar(b.dataset.h==='m'?mezclaNuevas(frases()):SIT[b.dataset.h].preguntas)};
+  $('ha').onchange=e=>{E.audio.hablar=e.target.checked;guarda()};
+  $('noac').onclick=()=>{E.audio.acepto=false;E.audio.hablar=false;guarda();rutea()};
 },
 avance(){
   const dif=Object.keys(E.c).filter(id=>E.c[id].l>0).sort((a,b)=>E.c[b].l-E.c[a].l||E.c[a].s-E.c[b].s).slice(0,6),r=racha();
@@ -484,15 +545,36 @@ oye(p,x){
   };
   dice(di);
 },
+habla(p,x){
+  const t=textoDe(p,x),es=x.modo==='palabra'?x.ejes:x.modo==='verbo'?x.ejemplos[1][1]:x.es,s=E.ses;let bien=false;
+  muestra(`<h1>Dilo en voz alta</h1><p class="es">${es}</p><p class="ej dicha" id="di" lang="en">${esc(t)}</p>${oir(t)}<button type="button" class="mic" id="mi">${fig('mic')}<span id="mt">Hablar</span></button><p class="m" id="oi2" style="text-align:center"></p><button type="button" class="lig" id="nop">Ahora no puedo hablar</button>`);
+  const b=$('mi'),listo=()=>{b.classList.remove('oyendo');$('mt').textContent='Otra vez'};
+  $('nop').onclick=()=>{s.pasos=s.pasos.filter((q,k)=>k<s.i||q.t!=='habla');guarda();V.sesion()};
+  b.onclick=()=>{
+    if(b.classList.contains('oyendo')){if(rec)try{rec.stop()}catch(e){}return}
+    if(!E.audio.acepto)return ve('#/hablar');
+    b.classList.add('oyendo');$('mt').textContent='Te escucho…';$('oi2').textContent='';avisa('');
+    escuchame((oidas,err)=>{
+      if(!b.isConnected)return;listo();if(err==='aborted')return;
+      if(err)return avisa('No se pudo',MICERR[err]||'Algo falló con el micrófono. Inténtalo otra vez.');
+      const r=evalua(t,oidas),mal=r.palabras.filter(q=>!q.ok);
+      $('di').innerHTML=r.palabras.map(q=>q.ok?`<span class="si">${esc(q.w)}</span>`:`<button type="button" class="nose" data-oye="${esc(q.w.replace(/[?.!,;]+$/,''))}" data-lento="1">${esc(q.w)}</button>`).join(' ');
+      $('oi2').innerHTML=`El teléfono oyó: <span lang="en">«${esc(r.oida.trim())}»</span>`;
+      if(r.bien){if(!bien){bien=true;s.dichas=(s.dichas||0)+1;guarda()}avisa('Se entendió',mal.length?'Toca la palabra subrayada para oírla.':'',true);acciones([['Seguir',sigue]])}
+      else{avisa('Todavía no se entiende todo','Toca las palabras subrayadas para oírlas y dilo otra vez.');if(!bien)acciones([['Seguir',sigue,1]])}
+    });
+  };
+  acciones([['Saltar',sigue,1]]);
+},
 falta(p,x){
   const m=norm(x.en),v=r=>[m,m+'s'].includes(r);
   escrito(p,x,{titulo:'Escribe la palabra que falta',es:x.es+(x.reg?` <span class="tag">(${x.reg.toLowerCase()})</span>`:''),guia:`<p class="ej" lang="en">${hueco(x)}</p><p class="m">${x.ejes}</p>`,etiqueta:'La palabra',llena:`<p class="ej" lang="en">${hueco(x,1)}</p><p class="m">${x.ejes}</p>`,meta:x.en,
     vale:r=>v(norm(r))||norm(r)===norm(x.ej),MW:m.split(' '),porque:()=>x.par&&norm(x.par)===norm($('en').value)?`Esa es la versión ${x.reg==='Formal'?'cotidiana':'formal'}. Busca la otra.`:`Empieza por «${x.en[0]}» y tiene ${x.en.replace(/ /g,'').length} letras${x.en.includes(' ')?`, en ${x.en.split(' ').length} palabras`:''}.`});
 },
 fin(){
-  const s=E.ses,h=hoy(),antes=E.dias.includes(h);if(!antes&&(s.tot||s.tipo!=='oir')){E.dias.push(h);E.dias.sort((a,b)=>a-b)}
+  const s=E.ses,h=hoy(),antes=E.dias.includes(h);if(!antes&&(s.tot||s.dichas||!['oir','hablar'].includes(s.tipo))){E.dias.push(h);E.dias.sort((a,b)=>a-b)}
   const mal=s.mal.map(id=>I[id]),v=s.volver;E.ses=null;guarda();barra(1);
-  muestra(`<h1>${s.tipo==='dia'?'Terminaste por hoy':'Práctica terminada'}</h1>${s.tot?`<p>${s.ok} de ${s.tot} a la primera.</p>`:''}${semana()}<p class="m">${pl(racha(),'día seguido','días seguidos')}</p>${mal.length?`<h2>Para repasar</h2><ul class="lista">${mal.map(x=>`<li><div class="fila"><div><b lang="en">${esc(x.en)}</b><span class="m">${x.es||x.num}</span></div></div></li>`).join('')}</ul>`:''}`);
+  muestra(`<h1>${s.tipo==='dia'?'Terminaste por hoy':'Práctica terminada'}</h1>${s.tot?`<p>${s.ok} de ${s.tot} a la primera.</p>`:''}${s.dichas?`<p>${pl(s.dichas,'frase tuya se entendió','frases tuyas se entendieron')}.</p>`:''}${semana()}<p class="m">${pl(racha(),'día seguido','días seguidos')}</p>${mal.length?`<h2>Para repasar</h2><ul class="lista">${mal.map(x=>`<li><div class="fila"><div><b lang="en">${esc(x.en)}</b><span class="m">${x.es||x.num}</span></div></div></li>`).join('')}</ul>`:''}`);
   acciones([['Terminar',()=>{history.replaceState(null,'',s.tipo==='dia'?'#/':v);rutea()}]]);
 }};
 /* respuesta escrita: dos intentos, "casi" por una letra, y "también vale" */
