@@ -1,205 +1,443 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Inglés con figuras</title>
-<meta name="description" content="Aprende a preguntar en inglés con figuras.">
+<meta name="description" content="Aprende inglés para viajar y para la vida diaria, con figuras.">
 <meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141a26" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
-<style>
-:root{color-scheme:light dark;--papel:#fcfcfa;--raya:#e3ebf3;--hoja:#fff;--t:#1e2b45;--m:#56617a;--l:#c3ccd9;--b:#1e2b45;--bt:#fff;--mal:#a92f1f;--bien:#1d6b3a;
---q:#ffd9b0;--k:#ffec7d;--s:#b9dcff;--v:#ffc3cd;--o:#bdeebf;--x:#dfd3fa;--n:#dcdfe5}
+<style>:root{color-scheme:light dark;--papel:#fcfcfa;--raya:#e3ebf3;--hoja:#fff;--t:#1e2b45;--m:#56617a;--l:#c3ccd9;--b:#1e2b45;--bt:#fff;--mal:#a92f1f;--bien:#1d6b3a;
+--q:#ffd9b0;--k:#ffec7d;--s:#b9dcff;--v:#ffc3cd;--o:#bdeebf;--x:#dfd3fa;--n:#dcdfe5;--c:#a8e9e6}
 @media(prefers-color-scheme:dark){:root{--papel:#141a26;--raya:#1c2535;--hoja:#1b2333;--t:#edf1f8;--m:#a7b2c6;--l:#3f4c63;--b:#edf1f8;--bt:#141a26;--mal:#ff9d8d;--bien:#8fdda6;
---q:#7a4a17;--k:#6b5c08;--s:#1f4f80;--v:#7d2c3c;--o:#24603a;--x:#4f3d80;--n:#465063}}
+--q:#7a4a17;--k:#6b5c08;--s:#1f4f80;--v:#7d2c3c;--o:#24603a;--x:#4f3d80;--n:#465063;--c:#125c5a}}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;color:var(--t);background:var(--papel) linear-gradient(var(--raya) 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(var(--raya) 1px,transparent 1px),linear-gradient(90deg,var(--raya) 1px,transparent 1px);background-size:24px 24px;font:18px/1.45 ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif}
+body{margin:0;color:var(--t);background-color:var(--papel);background-image:linear-gradient(var(--raya) 1px,transparent 1px),linear-gradient(90deg,var(--raya) 1px,transparent 1px);background-size:24px 24px;font:18px/1.45 ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif}
 #app{max-width:560px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:0 18px}
-.barra{display:flex;align-items:center;gap:14px;padding:14px 0;min-height:72px}
-.pista{flex:1;height:10px;border-radius:5px;background:var(--l);overflow:hidden}.pista i{display:block;height:100%;background:var(--t);border-radius:5px;transition:width .3s}
-main{flex:1;padding:14px 0 28px}
-h1{font-size:27px;line-height:1.2;margin:0 0 10px;text-wrap:balance;outline:none}
-p{margin:0 0 12px}.m{color:var(--m)}
+.barra{display:flex;align-items:center;gap:14px;padding:12px 0;min-height:68px}
+.pista{flex:1;height:10px;border-radius:5px;background:var(--l);overflow:hidden}.pista i{display:block;height:100%;width:0;background:var(--t);border-radius:5px;transition:width .3s}
+main{flex:1;padding:26px 0 28px}.barra:not([hidden])+main{padding-top:14px}
+h1{font-size:28px;line-height:1.2;margin:0 0 10px;text-wrap:balance}h1:focus{outline:none}
+h2{font-size:20px;margin:30px 0 8px}
+p{margin:0 0 12px}.m{color:var(--m)}.ch{font-size:16px}
 .es{font-size:23px;font-weight:700;line-height:1.3;margin:0 0 4px}
-.frase{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
-.pz{border-radius:12px;padding:7px 9px 9px;min-width:54px;min-height:78px;text-align:center;font-weight:700;font-size:19px;color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:space-between;border:2px solid transparent}
-.pz svg{width:34px;height:34px}
-.pz.q{background:var(--q)}.pz.k{background:var(--k)}.pz.s{background:var(--s)}.pz.v{background:var(--v)}.pz.o{background:var(--o)}.pz.x{background:var(--x)}.pz.n{background:var(--n)}
-.pz.hueco{border:2px dashed var(--m);font-size:19px}.pz.hueco b{min-height:27px;min-width:36px}
-button.pz{font-family:inherit;cursor:pointer}.pz.mal{outline:3px solid var(--mal);outline-offset:2px}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
-.dib{width:112px;height:112px;margin:4px 0 8px -6px;stroke-width:1.7}
-.verbo{font-size:44px;line-height:1.05;margin:0}
-.nota{border-left:4px solid var(--t);padding:2px 0 2px 14px;margin:18px 0;max-width:46ch}
+.frase{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.pz{border-radius:12px;padding:7px 9px 9px;min-width:54px;min-height:78px;text-align:center;font-weight:700;font-size:19px;color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:space-between;border:2px solid transparent}
+.pz svg{width:34px;height:34px}.solo .pz{min-height:0}
+.pz.q{background:var(--q)}.pz.k{background:var(--k)}.pz.s{background:var(--s)}.pz.v{background:var(--v)}.pz.o{background:var(--o)}.pz.x{background:var(--x)}.pz.n{background:var(--n)}.pz.c{background:var(--c)}
+.pz.hueco{border:2px dashed var(--m)}.pz.hueco b{min-height:27px;min-width:36px}
+button.pz{font-family:inherit;cursor:pointer}.pz.mal{outline:3px solid var(--mal);outline-offset:2px}
+.dib{font-size:76px;line-height:1.1;margin:0 0 6px}
+.verbo{font-size:42px;line-height:1.08;margin:0;overflow-wrap:anywhere}
+.nota{border-left:4px solid var(--t);padding:2px 0 2px 14px;margin:18px 0}
+.ej{font-size:21px;font-weight:600;margin:18px 0 2px}.ej u{text-decoration:none;background:var(--k);border-radius:5px;padding:0 5px}
+.raya{display:inline-block;min-width:74px;border-bottom:3px solid var(--t)}
 .fichas{display:flex;flex-wrap:wrap;gap:10px;min-height:56px}
 button{font:inherit;color:inherit}
 .ficha,.op{background:var(--hoja);border:2px solid var(--l);border-radius:12px;min-height:52px;padding:8px 18px;font-weight:700;font-size:19px;cursor:pointer}
 .op{display:block;width:100%;text-align:left;margin:10px 0;font-weight:600}.op.si{border-color:var(--bien);border-width:3px}.op.no{border-color:var(--mal);border-width:3px}
 .ficha:disabled{opacity:.28;cursor:default}.op:disabled{cursor:default}
-input{width:100%;font:inherit;font-size:21px;font-weight:600;color:var(--t);background:var(--hoja);border:2px solid var(--m);border-radius:12px;padding:14px}
-label{display:block;font-weight:600;margin:0 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:21px;font-weight:600;color:var(--t);background:var(--hoja);border:2px solid var(--m);border-radius:12px;padding:14px}
+label.t{display:block;font-weight:600;margin:16px 0 6px}
 .pie{position:sticky;bottom:0;background:var(--papel);border-top:1px solid var(--l);margin:0 -18px;padding:14px 18px calc(14px + env(safe-area-inset-bottom))}
-.pie:has(#acc:empty){border-color:transparent;background:none}#aviso:not(:empty){margin-bottom:12px}#aviso b{display:block;font-size:20px}#aviso .bien{color:var(--bien)}#aviso .mal{color:var(--mal)}
-.acc{display:flex;gap:10px}.pr{flex:1;background:var(--b);color:var(--bt);border:2px solid var(--b);border-radius:12px;min-height:54px;font-weight:700;cursor:pointer;padding:8px 16px}
-.pr:disabled{opacity:.35;cursor:default}.se{background:transparent;border:2px solid var(--l);border-radius:12px;min-height:54px;padding:8px 16px;font-weight:600;cursor:pointer}
+.pie.vacio{border-color:transparent;background:none;padding:0}
+.fuera .pie{bottom:calc(71px + env(safe-area-inset-bottom));padding:12px 18px}.fuera .pie.vacio{padding:0}.fuera .pie:not(.vacio)+nav{border-top-color:transparent}
+#aviso:not(:empty){margin-bottom:12px}#aviso b.g{display:block;font-size:20px}.bien{color:var(--bien)}.mal2{color:var(--mal)}
+.acc{display:flex;gap:10px}.pr{flex:1;background:var(--b);color:var(--bt);border:2px solid var(--b);border-radius:12px;min-height:54px;font-weight:700;cursor:pointer;padding:8px 16px}.ancho{width:100%}
+.pr:disabled{opacity:.35;cursor:default}.se{background:var(--papel);border:2px solid var(--l);border-radius:12px;min-height:54px;padding:8px 16px;font-weight:600;cursor:pointer}
 .ay{background:transparent;border:0;min-height:44px;padding:0 2px;font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 :focus-visible{outline:3px solid var(--t);outline-offset:3px}h1:focus-visible{outline:none}
+nav{position:sticky;bottom:0;z-index:2;display:flex;background:var(--papel);border-top:1px solid var(--l);margin:0 -18px;padding:0 8px env(safe-area-inset-bottom)}
+nav a{flex:1;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px;font-weight:600;color:var(--m);text-decoration:none}
+nav a svg{width:26px;height:26px}nav a[aria-current]{color:var(--t)}nav a[aria-current] svg{background:var(--k);border-radius:8px;box-shadow:0 0 0 4px var(--k)}
+.lista{list-style:none;padding:0;margin:14px 0}.lista>li{border-top:1px solid var(--l)}.lista>li:last-child{border-bottom:1px solid var(--l)}
+.fila{display:flex;gap:14px;align-items:center;padding:13px 0;color:inherit;text-decoration:none;min-height:68px;background:var(--papel)}
+.fila .e{font-size:30px;width:40px;text-align:center;line-height:1.1;flex:none}.fila .e svg{width:34px;height:34px;margin:auto}.fila>div{flex:1;min-width:0}.fila b{font-size:20px;display:block;line-height:1.3}
+.est{font-size:14px;color:var(--m);flex:none}.est.sab{color:var(--bien);font-weight:700}
+.volver{display:inline-flex;align-items:center;min-height:44px;margin:-14px 0 4px;color:var(--t);font-weight:600;font-size:16px;text-underline-offset:4px}
+.hoja{background:var(--hoja);border:2px solid var(--l);border-radius:14px;padding:16px;margin:12px 0}
+.dos{display:grid;gap:14px;margin-top:8px}.tag{font-size:15px;color:var(--m)}
+.sem{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 6px;padding:0;list-style:none}
+.sem li{height:62px;border:2px solid var(--l);border-radius:10px;background:var(--hoja);text-align:center;font-size:14px;color:var(--m);padding-top:4px}.sem li.hoy{border-color:var(--t);color:var(--t);font-weight:700}.sem svg{width:28px;height:28px;margin:0 auto;color:var(--t);stroke-width:2.6}
+.plan{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:baseline;margin:18px 0}.hoyson{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px}.hoyson li{background:var(--hoja);border:2px solid var(--l);border-radius:10px;padding:5px 12px;font-weight:600}
+.plan b{font-size:40px;line-height:1.15;text-align:right;font-variant-numeric:tabular-nums}
+.barrita{height:12px;border-radius:6px;background:var(--l);overflow:hidden;display:flex;margin:6px 0 0}.barrita i{background:#e6bd2f;display:block}.barrita i.sab{background:var(--bien)}
+.sw{display:flex;gap:14px;align-items:center;min-height:52px;font-weight:600;cursor:pointer}.sw input{width:26px;height:26px;accent-color:var(--t);flex:none}
 dialog{border:0;border-radius:18px;background:var(--hoja);color:var(--t);max-width:440px;width:calc(100% - 32px);padding:22px}dialog::backdrop{background:rgba(10,16,28,.6)}
-.ley{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;margin:0 0 18px}.ley .pz{min-height:0;min-width:58px;padding:6px}
-.lista{list-style:none;padding:0;margin:18px 0}.lista li{padding:12px 0;border-top:1px solid var(--l)}.lista b{display:block;font-size:20px}
+.ley{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;align-items:center;margin:0 0 18px}.ley .pz{min-height:0;min-width:56px;padding:5px}.ley .pz svg{width:30px;height:30px}.ley div div,.ley b{line-height:1.3}
 @media(prefers-reduced-motion:no-preference){.entra{animation:e .45s cubic-bezier(.2,.8,.3,1)}@keyframes e{from{transform:translateX(-60px);opacity:0}}}
 </style></head><body>
 <div id="app">
-<div class="barra"><div class="pista" role="progressbar" aria-label="Avance de la lección" aria-valuemin="0" aria-valuemax="100"><i style="width:0"></i></div><button class="ay" id="ver">Ver figuras</button></div>
+<div class="barra" id="barra" hidden><button class="ay" id="salir">Salir</button><div class="pista" role="progressbar" aria-label="Avance de la sesión" aria-valuemin="0" aria-valuemax="100"><i></i></div><button class="ay" id="ver">Figuras</button></div>
 <main id="m"></main>
-<div class="pie"><div id="aviso" role="status"></div><div class="acc" id="acc"></div></div>
+<div class="pie" id="pie"><div id="aviso" role="status"></div><div class="acc" id="acc"></div></div>
+<nav id="nav" aria-label="Principal"></nav>
 </div>
-<dialog id="ley" aria-labelledby="lt"><h1 id="lt">Las figuras</h1><div class="ley" id="leyc"></div><button class="pr" style="width:100%" id="cierra">Volver a la lección</button></dialog>
-<script>
-const L={"titulo": "Preguntar en una tienda", "molde": {"afirma": ["s:You | v:have | o:a smaller size.", "Ustedes tienen una talla más pequeña."], "pregunta": ["k:Do | s:you | v:have | o:a smaller size?", "¿Tienen una talla más pequeña?"]}, "verbos": [{"en": "have", "dibujo": "bolsa", "trampa": "has", "nota": "Do es la llave: abre la pregunta. No se traduce.", "tambien": ["Do you have this in a smaller size?", "Do you have it in a smaller size?", "Have you got a smaller size?"], "es": "tener", "frase": "k:Do | s:you | v:have | o:a smaller size?", "trad": "¿Tienen una talla más pequeña?"}, {"en": "cost", "dibujo": "etiqueta", "trampa": "costs", "nota": "How much va primero, antes de la llave. Con it la llave es does, y se queda con la s: it costs, does it cost.", "tambien": ["How much is it?", "How much is this?", "How much does this cost?", "How much does that cost?"], "es": "costar", "frase": "q:How much | k:does | s:it | v:cost?", "trad": "¿Cuánto cuesta?"}, {"en": "try on", "dibujo": "camisa", "trampa": "tried", "nota": "Can también es una llave. Significa poder. Y try on se abre: this va en el medio.", "tambien": ["Can I try it on?", "Could I try this on?", "Could I try it on?", "May I try this on?", "May I try it on?"], "es": "probarse (ropa)", "frase": "k:Can | s:I | v:try | o:this | v:on?", "trad": "¿Me puedo probar esto?"}, {"en": "pay", "dibujo": "tarjeta", "trampa": "paid", "nota": "By card es con tarjeta. En efectivo es in cash.", "tambien": ["Can I pay with a card?", "Can I pay with card?", "Can I pay with my card?", "Can I pay by credit card?", "Could I pay by card?", "May I pay by card?"], "es": "pagar", "frase": "k:Can | s:I | v:pay | x:by card?", "trad": "¿Puedo pagar con tarjeta?"}, {"en": "return", "dibujo": "vuelta", "trampa": "returned", "nota": "Return es devolver. El dinero que te devuelven es el refund.", "tambien": ["Can I return it?", "Could I return this?", "Could I return it?", "May I return this?"], "es": "devolver, regresar", "frase": "k:Can | s:I | v:return | o:this?", "trad": "¿Puedo devolver esto?"}], "leer": [{"en": "Do you have this in a smaller size?", "otras": ["¿Puedo devolver esta talla?", "¿Cuánto cuesta la talla pequeña?"], "nota": "La llave abre la pregunta, you es quién y have es la acción: ¿ustedes tienen…?", "frase": "k:Do | s:you | v:have | o:this | x:in a smaller size?", "trad": "¿Tienen esto en una talla más pequeña?"}, {"en": "Can I return this without a receipt?", "otras": ["¿Puedo pagar esto sin tarjeta?", "¿Me pueden dar un recibo?"], "nota": "Return es la acción, this es qué. Without a receipt da el contexto: sin recibo.", "frase": "k:Can | s:I | v:return | o:this | x:without a receipt?", "trad": "¿Puedo devolver esto sin recibo?"}, {"en": "When did they mow the lawn?", "otras": ["¿Quién podó el césped?", "¿Dónde está el césped?"], "nota": "When pregunta cuándo. Did es la llave del pasado, por eso mow no cambia.", "frase": "q:When | k:did | s:they | v:mow | o:the lawn?", "trad": "¿Cuándo podaron el césped?"}]};
-const G={q:'<path d="M8.4 8.6a3.7 3.7 0 1 1 5.4 3.3c-1.2.7-1.8 1.3-1.8 2.8"/><path d="M12 18.6v.1" stroke-width="2.8"/>',
-k:'<circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21v3.6M17.4 12v2.8"/>',
-s:'<circle cx="12" cy="5.6" r="3"/><path d="M12 8.6V15M6.8 11.4h10.4M12 15l-3.8 6M12 15l3.8 6"/>',
-v:'<path d="M13.2 2.8 5.8 13.4h5L9.8 21.2 18 10.4h-5.4z"/>',
-o:'<path d="M4 7.8 12 4l8 3.8v8.4L12 20l-8-3.8zM4 7.8l8 3.8 8-3.8M12 11.6V20"/>',
-x:'<path d="M12 21c4.4-4.4 6.4-7.4 6.4-10.4a6.4 6.4 0 1 0-12.8 0C5.6 13.600 7.600 16.600 12 21z"/><circle cx="12" cy="10.500" r="2.200"/>'};
-const N={q:['Pregunta','cuánto, dónde, cuándo'],k:['Llave','do, does, did, can: abre la pregunta'],s:['Quién','la persona o cosa que hace la acción'],v:['Acción','el verbo'],o:['Qué','la cosa'],x:['Contexto','cómo, cuándo o dónde']};
-const DIB={bolsa:'<path d="M12 17h24l-2.500 23h-19zM18 21v-8a6 6 0 0 1 12 0v8"/>',
-etiqueta:'<path d="M6 25V10a4 4 0 0 1 4-4h15l17 17-18 19z"/><circle cx="14.500" cy="14.500" r="2.500"/><path d="M29 20.500c-2-1.800-6-1-5.800 1.600.2 2.800 5.400 2 5.200 5-.2 2.600-4.400 3-6.200.9M27.600 17.600l-3.400 13.200"/>',
-camisa:'<path d="M17 8 6 14l4 9 5-2v19h18V21l5 2 4-9-11-6a7 7 0 0 1-14 0z"/>',
-tarjeta:'<rect x="5" y="11" width="38" height="26" rx="4"/><path d="M5 19.500h38M11 29.500h9"/>',
-vuelta:'<path d="M12 15h19a9 9 0 0 1 0 18H14M19 8l-7 7 7 7"/>'};
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+<dialog id="ley" aria-labelledby="lt"><h1 id="lt">Las figuras</h1><div class="ley" id="leyc"></div><button class="pr ancho" id="cierra">Volver</button></dialog>
+<dialog id="conf" aria-labelledby="ct"><h1 id="ct"></h1><p id="cp"></p><div class="acc"><button class="se" id="cno">Cancelar</button><button class="pr" id="csi"></button></div></dialog>
+<script>const D={"primero":["have","cost","try on","pay","return"],"verbos":[{"en":"be","es":"ser, estar","pasado":"was / were","figura":"🙂","ojo":"En presente es am, is o are. En la pregunta salta adelante y no necesita llave.","ejemplos":[["s:I | v:am | o:a tourist.","Soy turista."],["q:Where | v:is | s:the station?","¿Dónde está la estación?"],["s:The room | v:is | n:not | o:ready.","La habitación no está lista."]],"trampa":"are","porque":"Con una sola cosa se usa is."},{"en":"have","es":"tener","pasado":"had","figura":"🎒","ojo":"Do es la llave: abre la pregunta. No se traduce.","ejemplos":[["s:I | v:have | o:a reservation.","Tengo una reserva."],["k:Do | s:you | v:have | o:a smaller size?","¿Tienen una talla más pequeña?"],["s:I | k:do | n:not | v:have | o:cash.","No tengo efectivo."]],"trampa":"has","tambien":["Do you have this in a smaller size?","Do you have it in a smaller size?","Have you got a smaller size?"]},{"en":"want","es":"querer","pasado":"wanted","figura":"🤩","ojo":"Para pedir algo suena más amable I would like.","ejemplos":[["s:I | v:want | o:this jacket.","Quiero esta chaqueta."],["q:What | k:do | s:you | v:want | o:to eat?","¿Qué quieres comer?"],["s:I | k:do | n:not | v:want | o:dessert.","No quiero postre."]],"trampa":"wanted"},{"en":"need","es":"necesitar","pasado":"needed","figura":"🙏","ojo":"Con otra acción lleva to: I need to go.","ejemplos":[["s:I | v:need | o:a taxi.","Necesito un taxi."],["k:Do | s:you | v:need | o:help?","¿Necesitas ayuda?"],["s:We | k:do | n:not | v:need | o:a bag.","No necesitamos bolsa."]],"trampa":"needed"},{"en":"go","es":"ir","pasado":"went","figura":"🚶","ojo":"El pasado cambia por completo. Con did vuelve a ser go.","ejemplos":[["s:We | v:went | x:to the beach yesterday.","Fuimos a la playa ayer."],["q:Where | k:did | s:you | v:go | x:last night?","¿A dónde fuiste anoche?"],["s:I | k:do | n:not | v:go | x:there at night.","No voy allá de noche."]],"trampa":"went"},{"en":"get","es":"conseguir, recibir, llegar","pasado":"got","figura":"🎁","ojo":"Es un comodín. Con to significa llegar a un lugar.","ejemplos":[["s:I | v:got | o:a discount.","Conseguí un descuento."],["q:How | k:do | s:I | v:get | x:to the airport?","¿Cómo llego al aeropuerto?"],["s:I | k:did | n:not | v:get | o:the email.","No recibí el correo."]],"trampa":"got"},{"en":"take","es":"tomar, llevar, tardar, aceptar","pasado":"took","figura":"🤲","ojo":"Se usa para el transporte y también para el tiempo que tarda algo.","ejemplos":[["s:We | v:took | o:the subway.","Tomamos el metro."],["q:How long | k:does | s:it | v:take?","¿Cuánto tarda?"],["s:They | k:do | n:not | v:take | o:cards.","No aceptan tarjetas."]],"trampa":"took"},{"en":"buy","es":"comprar","pasado":"bought","figura":"🛍️","ojo":"Buy es comprar algo puntual. Hacer compras es go shopping.","ejemplos":[["s:I | v:bought | o:two tickets.","Compré dos boletos."],["q:Where | k:did | s:you | v:buy | o:that?","¿Dónde compraste eso?"],["s:I | k:did | n:not | v:buy | o:anything.","No compré nada."]],"trampa":"bought"},{"en":"pay","es":"pagar","pasado":"paid","figura":"💳","ojo":"By card es con tarjeta. En efectivo es in cash.","ejemplos":[["s:I | v:paid | o:the bill.","Pagué la cuenta."],["k:Can | s:I | v:pay | x:by card?","¿Puedo pagar con tarjeta?"],["s:I | k:did | n:not | v:pay | x:in cash.","No pagué en efectivo."]],"trampa":"paid","tambien":["Can I pay with a card?","Can I pay with card?","Can I pay with my card?","Can I pay by credit card?","Could I pay by card?","May I pay by card?"]},{"en":"cost","es":"costar","pasado":"cost","figura":"🏷️","ojo":"How much va primero, antes de la llave. Con it la llave es does, y se queda con la s: it costs, does it cost.","ejemplos":[["s:It | v:costs | o:twenty dollars.","Cuesta veinte dólares."],["q:How much | k:does | s:it | v:cost?","¿Cuánto cuesta?"],["s:It | k:does | n:not | v:cost | o:much.","No cuesta mucho."]],"trampa":"costs","tambien":["How much is it?","How much is this?","How much does this cost?","How much does that cost?"]},{"en":"ask","es":"preguntar, pedir","pasado":"asked","figura":"🙋","ojo":"Hacer una pregunta es ask a question, nunca make a question.","ejemplos":[["s:I | v:asked | o:the driver.","Le pregunté al conductor."],["k:Can | s:I | v:ask | o:a question?","¿Puedo hacer una pregunta?"],["s:She | k:did | n:not | v:ask | o:my name.","Ella no preguntó mi nombre."]],"trampa":"asked"},{"en":"tell","es":"decir, contar","pasado":"told","figura":"🗣️","ojo":"Siempre dice a quién: tell me, tell him, tell us.","ejemplos":[["s:He | v:told | o:me the price.","Me dijo el precio."],["k:Can | s:you | v:tell | o:me the time?","¿Me puedes decir la hora?"],["s:They | k:did | n:not | v:tell | o:us.","No nos dijeron."]],"trampa":"told"},{"en":"help","es":"ayudar","pasado":"helped","figura":"🤝","ojo":"Could you help me? suena más amable que Can you help me?","ejemplos":[["s:She | v:helped | o:me | x:with my suitcase.","Ella me ayudó con mi maleta."],["k:Can | s:you | v:help | o:me?","¿Me puedes ayudar?"],["s:The map | k:did | n:not | v:help | o:us.","El mapa no nos ayudó."]],"trampa":"helped"},{"en":"find","es":"encontrar","pasado":"found","figura":"💡","ojo":"Find es encontrar. Buscar es look for.","ejemplos":[["s:I | v:found | o:a cheap hotel.","Encontré un hotel barato."],["q:Where | k:can | s:I | v:find | o:water?","¿Dónde puedo encontrar agua?"],["s:I | k:did | n:not | v:find | o:my size.","No encontré mi talla."]],"trampa":"found"},{"en":"look for","es":"buscar","pasado":"looked for","figura":"🔎","ojo":"En tiendas casi siempre se usa así: I am looking for…","ejemplos":[["s:I | k:am | v:looking for | o:a gift.","Estoy buscando un regalo."],["q:What | k:are | s:you | v:looking for?","¿Qué estás buscando?"],["s:I | k:am | n:not | v:looking for | o:a car.","No estoy buscando un carro."]],"trampa":"look for","porque":"Con are, la acción termina en -ing: looking for."},{"en":"try on","es":"probarse (ropa)","pasado":"tried on","figura":"👕","ojo":"Can también es una llave. Significa poder. Y try on se abre: this va en el medio.","ejemplos":[["s:I | v:tried on | o:the blue shirt.","Me probé la camisa azul."],["k:Can | s:I | v:try | o:this | v:on?","¿Me puedo probar esto?"],["s:I | k:did | n:not | v:try on | o:the shoes.","No me probé los zapatos."]],"trampa":"tried","tambien":["Can I try it on?","Could I try this on?","Could I try it on?","May I try this on?","May I try it on?"]},{"en":"pick up","es":"recoger","pasado":"picked up","figura":"🧳","ojo":"Sirve para cosas y para personas: pick me up.","ejemplos":[["s:We | v:picked up | o:the car | x:at noon.","Recogimos el carro al mediodía."],["q:Where | k:do | s:I | v:pick up | o:my luggage?","¿Dónde recojo mi equipaje?"],["s:They | k:did | n:not | v:pick up | o:the trash | x:today.","No recogieron la basura hoy."]],"trampa":"picked up"},{"en":"check in","es":"registrarse (hotel, vuelo)","pasado":"checked in","figura":"🛎️","ojo":"Al salir del hotel es check out.","ejemplos":[["s:We | v:checked in | x:at three.","Nos registramos a las tres."],["k:Can | s:I | v:check in | x:early?","¿Me puedo registrar temprano?"],["s:We | k:did | n:not | v:check in | x:online.","No nos registramos en línea."]],"trampa":"checked in"},{"en":"eat","es":"comer","pasado":"ate","figura":"🍽️","ojo":"Con una comida del día también se usa have: have lunch.","ejemplos":[["s:We | v:ate | x:at the hotel.","Comimos en el hotel."],["q:Where | k:do | s:you | v:eat | o:lunch?","¿Dónde almuerzas?"],["s:I | k:do | n:not | v:eat | o:meat.","No como carne."]],"trampa":"ate"},{"en":"understand","es":"entender","pasado":"understood","figura":"🧠","ojo":"I do not understand es la frase que más te va a salvar.","ejemplos":[["s:I | v:understood | o:the question.","Entendí la pregunta."],["k:Do | s:you | v:understand | o:me?","¿Me entiendes?"],["s:I | k:do | n:not | v:understand.","No entiendo."]],"trampa":"understood"},{"en":"wait","es":"esperar","pasado":"waited","figura":"⏳","ojo":"Esperar algo o a alguien lleva for: wait for me.","ejemplos":[["s:We | v:waited | x:for an hour.","Esperamos una hora."],["q:How long | k:did | s:you | v:wait?","¿Cuánto esperaste?"],["s:The bus | k:does | n:not | v:wait.","El bus no espera."]],"trampa":"waited"},{"en":"leave","es":"salir, irse, dejar","pasado":"left","figura":"🚪","ojo":"Left es el pasado, y también significa izquierda.","ejemplos":[["s:The train | v:left | x:at nine.","El tren salió a las nueve."],["q:What time | k:does | s:the bus | v:leave?","¿A qué hora sale el bus?"],["s:I | k:did | n:not | v:leave | o:a tip.","No dejé propina."]],"trampa":"left"},{"en":"open","es":"abrir","pasado":"opened","figura":"🔓","ojo":"Open también significa abierto: The store is open.","ejemplos":[["s:They | v:opened | o:a new store.","Abrieron una tienda nueva."],["q:What time | k:do | s:you | v:open?","¿A qué hora abren?"],["s:The museum | k:does | n:not | v:open | x:on Mondays.","El museo no abre los lunes."]],"trampa":"opened"},{"en":"close","es":"cerrar","pasado":"closed","figura":"🔒","ojo":"Cerrado es closed: The store is closed.","ejemplos":[["s:The store | v:closed | x:early.","La tienda cerró temprano."],["q:When | k:does | s:the bank | v:close?","¿Cuándo cierra el banco?"],["s:They | k:do | n:not | v:close | x:on Sundays.","No cierran los domingos."]],"trampa":"closed"},{"en":"work","es":"trabajar, funcionar","pasado":"worked","figura":"💼","ojo":"Para aparatos significa funcionar.","ejemplos":[["s:I | v:work | x:in finance.","Trabajo en finanzas."],["q:Where | k:do | s:you | v:work?","¿Dónde trabajas?"],["s:The Wi-Fi | k:does | n:not | v:work.","El wifi no funciona."]],"trampa":"worked"},{"en":"live","es":"vivir","pasado":"lived","figura":"🏠","ojo":"Ciudad o país lleva in: I live in Miami.","ejemplos":[["s:I | v:live | x:in an apartment.","Vivo en un apartamento."],["q:Where | k:do | s:you | v:live?","¿Dónde vives?"],["s:They | k:do | n:not | v:live | x:here.","No viven aquí."]],"trampa":"lived"},{"en":"think","es":"pensar, creer","pasado":"thought","figura":"💭","ojo":"Sirve para dar tu opinión con suavidad: I think…","ejemplos":[["s:I | v:think | o:it is expensive.","Creo que es caro."],["q:What | k:do | s:you | v:think?","¿Qué piensas?"],["s:I | k:do | n:not | v:think | o:so.","No creo."]],"trampa":"thought"},{"en":"use","es":"usar","pasado":"used","figura":"📱","ojo":"Baño público en Estados Unidos es restroom.","ejemplos":[["s:I | v:used | o:the map.","Usé el mapa."],["k:Can | s:I | v:use | o:the restroom?","¿Puedo usar el baño?"],["s:I | k:did | n:not | v:use | o:the towels.","No usé las toallas."]],"trampa":"used"},{"en":"speak","es":"hablar","pasado":"spoke","figura":"💬","ojo":"Para idiomas se usa speak, no talk.","ejemplos":[["s:I | v:speak | o:Spanish.","Hablo español."],["k:Do | s:you | v:speak | o:Spanish?","¿Hablas español?"],["s:I | k:do | n:not | v:speak | o:much English.","No hablo mucho inglés."]],"trampa":"spoke"},{"en":"return","es":"devolver, regresar","pasado":"returned","figura":"↩️","ojo":"Return es devolver. El dinero que te devuelven es el refund.","ejemplos":[["s:I | v:returned | o:the shoes.","Devolví los zapatos."],["k:Can | s:I | v:return | o:this?","¿Puedo devolver esto?"],["s:We | k:did | n:not | v:return | o:the car | x:late.","No devolvimos el carro tarde."]],"trampa":"returned","tambien":["Can I return it?","Could I return this?","Could I return it?","May I return this?"]}],"conectores":[{"es":"pero, sin embargo","formal":"however","informal":"but","ej_formal":"The hotel is small; however, it is very clean.","ej_informal":"The hotel is small, but it is very clean.","ej_es":"El hotel es pequeño, pero es muy limpio.","ojo":"However lleva punto y coma (o punto) antes y coma después."},{"es":"por eso, por lo tanto","formal":"therefore","informal":"so","ej_formal":"The flight was delayed; therefore, we missed the meeting.","ej_informal":"The flight was delayed, so we missed the meeting.","ej_es":"El vuelo se retrasó, por eso perdimos la reunión.","ojo":"Therefore es ideal para correos e informes."},{"es":"además","formal":"in addition","informal":"plus","ej_formal":"The room is large. In addition, breakfast is included.","ej_informal":"The room is big. Plus, breakfast is included.","ej_es":"La habitación es grande. Además, el desayuno está incluido.","ojo":"Los dos van al inicio de la segunda frase, con coma."},{"es":"aunque","formal":"although","informal":"though","ej_formal":"Although it was expensive, I bought it.","ej_informal":"It was expensive. I bought it, though.","ej_es":"Aunque era caro, lo compré.","ojo":"Al hablar, though suele ir al final de la frase."},{"es":"debido a, por","formal":"due to","informal":"because of","ej_formal":"The store is closed due to the holiday.","ej_informal":"The store is closed because of the holiday.","ej_es":"La tienda está cerrada por el día festivo.","ojo":"Después va una cosa, no una frase completa. Because of sirve en cualquier contexto."}],"palabras":[{"grupo":"Aeropuerto y transporte","items":[["flight","vuelo","✈️","My flight is at six.","Mi vuelo es a las seis."],["gate","puerta de embarque","🚪","The gate is closed.","La puerta de embarque está cerrada."],["boarding pass","pase de abordar","🎫","Here is my boarding pass.","Aquí está mi pase de abordar."],["passport","pasaporte","🛂","I need my passport.","Necesito mi pasaporte."],["suitcase","maleta","🧳","My suitcase is black.","Mi maleta es negra."],["delay","retraso","⏰","There is a two-hour delay.","Hay un retraso de dos horas."],["ticket","boleto","🎟️","I bought a ticket online.","Compré un boleto en línea."],["seat","asiento","💺","This is my seat.","Este es mi asiento."],["customs","aduana","🛃","We waited at customs.","Esperamos en la aduana."],["ride","viaje en carro","🚕","I need a ride to the hotel.","Necesito que me lleven al hotel."]]},{"grupo":"Hotel","items":[["room","habitación","🛏️","The room is quiet.","La habitación es tranquila."],["reservation","reserva","📅","I have a reservation for two nights.","Tengo una reserva para dos noches."],["front desk","recepción","🛎️","Ask at the front desk.","Pregunta en la recepción."],["key","llave","🔑","I lost my key.","Perdí mi llave."],["floor","piso","🏢","My room is on the third floor.","Mi habitación está en el tercer piso."],["elevator","ascensor","🛗","The elevator does not work.","El ascensor no funciona."],["bathroom","baño","🚿","The bathroom is clean.","El baño está limpio."],["towel","toalla","🧖","I need a clean towel.","Necesito una toalla limpia."],["breakfast","desayuno","🥞","Breakfast is at seven.","El desayuno es a las siete."],["stay","estadía","🌙","Enjoy your stay.","Disfrute su estadía."]]},{"grupo":"Restaurante","items":[["menu","carta, menú","📖","Can I see the menu?","¿Puedo ver la carta?"],["table","mesa","🍽️","We need a table for four.","Necesitamos una mesa para cuatro."],["server","mesero, mesera","🧑‍🍳","Our server was very kind.","Quien nos atendió fue muy amable."],["meal","comida (almuerzo, cena)","🍲","The meal was excellent.","La comida estuvo excelente."],["side","acompañamiento","🥗","It comes with one side.","Viene con un acompañamiento."],["spicy","picante","🌶️","The soup is too spicy.","La sopa está demasiado picante."],["dessert","postre","🍰","We shared a dessert.","Compartimos un postre."],["water","agua","💧","Water with no ice, please.","Agua sin hielo, por favor."],["check","cuenta","🧾","Can I have the check, please?","¿Me trae la cuenta, por favor?"],["tip","propina","💵","I left a tip.","Dejé propina."]]},{"grupo":"Compras, precios y tallas","items":[["price","precio","🏷️","The price is too high.","El precio es demasiado alto."],["size","talla","📏","What size are you?","¿Qué talla eres?"],["fitting room","probador","👗","The fitting room is over there.","El probador está allá."],["sale","oferta, rebaja","🛒","These shoes are on sale.","Estos zapatos están en oferta."],["discount","descuento","✂️","I have a ten percent discount.","Tengo un descuento del diez por ciento."],["receipt","recibo","🧾","Keep the receipt.","Guarda el recibo."],["refund","reembolso","💸","I would like a refund.","Quisiera un reembolso."],["cash","efectivo","💵","I paid in cash.","Pagué en efectivo."],["change","cambio, vuelto","🪙","Keep the change.","Quédese con el cambio."],["cheap","barato","🤑","This place is good and cheap.","Este lugar es bueno y barato."]]},{"grupo":"Calle y direcciones","items":[["street","calle","🛣️","Cross the street.","Cruza la calle."],["block","cuadra","🏘️","It is two blocks away.","Está a dos cuadras."],["corner","esquina","📐","The bank is on the corner.","El banco está en la esquina."],["left","izquierda","⬅️","Turn left.","Gira a la izquierda."],["right","derecha","➡️","Turn right at the light.","Gira a la derecha en el semáforo."],["straight","derecho, recto","⬆️","Go straight for two blocks.","Sigue derecho dos cuadras."],["near","cerca de","📍","The hotel is near the park.","El hotel está cerca del parque."],["far","lejos","🔭","It is not far.","No está lejos."],["station","estación","🚉","The station is closed.","La estación está cerrada."],["subway","metro","🚇","The subway is faster.","El metro es más rápido."]]},{"grupo":"Casa y vida diaria","items":[["home","casa, hogar","🏠","I am at home.","Estoy en casa."],["lawn","césped","🌱","They mowed the lawn yesterday.","Podaron el césped ayer."],["neighbor","vecino, vecina","👋","My neighbor is friendly.","Mi vecino es amable."],["neighborhood","barrio","🏡","This is a quiet neighborhood.","Este es un barrio tranquilo."],["weather","clima","⛅","The weather is nice today.","El clima está agradable hoy."],["weekend","fin de semana","🎉","I rest on the weekend.","Descanso el fin de semana."],["trash","basura","🗑️","Take out the trash.","Saca la basura."],["appointment","cita","📆","I have an appointment at ten.","Tengo una cita a las diez."],["errand","diligencia, vuelta","🏃","I have to run an errand.","Tengo que hacer una diligencia."],["bill","factura, recibo por pagar","💡","The electric bill is high.","La factura de la luz está alta."]]}],"preguntas":[{"grupo":"Viaje","items":[["q:Where | v:is | s:the gate?","¿Dónde está la puerta de embarque?"],["q:What time | k:does | s:the flight | v:leave?","¿A qué hora sale el vuelo?"],["q:How | k:do | s:I | v:get | x:to the station?","¿Cómo llego a la estación?"],["q:Where | k:can | s:I | v:buy | o:a ticket?","¿Dónde puedo comprar un boleto?"],["v:Is | s:this seat | o:taken?","¿Está ocupado este asiento?"]]},{"grupo":"Hotel","items":[["k:Can | s:I | v:check in | x:early?","¿Me puedo registrar temprano?"],["q:What time | v:is | s:breakfast?","¿A qué hora es el desayuno?"],["v:Is | s:breakfast | o:included?","¿El desayuno está incluido?"],["k:Could | s:you | v:bring | o:me a towel?","¿Me podría traer una toalla?"],["q:What | v:is | s:the Wi-Fi password?","¿Cuál es la clave del wifi?"]]},{"grupo":"Restaurante","items":[["k:Do | s:you | v:have | o:a table for two?","¿Tienen una mesa para dos?"],["q:What | k:do | s:you | v:recommend?","¿Qué recomienda?"],["v:Is | s:it | o:spicy?","¿Es picante?"],["k:Can | s:I | v:have | o:the check, please?","¿Me trae la cuenta, por favor?"],["v:Is | s:the tip | o:included?","¿La propina está incluida?"]]},{"grupo":"Compras","items":[["q:How much | k:does | s:it | v:cost?","¿Cuánto cuesta?"],["k:Do | s:you | v:have | o:this | x:in a smaller size?","¿Tienen esto en una talla más pequeña?"],["k:Can | s:I | v:try | o:this | v:on?","¿Me puedo probar esto?"],["q:Where | v:is | s:the fitting room?","¿Dónde está el probador?"],["k:Can | s:I | v:return | o:this | x:without a receipt?","¿Puedo devolver esto sin recibo?"]]},{"grupo":"Calle y ayuda","items":[["v:Is | s:it | o:far | x:from here?","¿Está lejos de aquí?"],["q:How long | k:does | s:it | v:take?","¿Cuánto tarda?"],["k:Could | s:you | v:help | o:me?","¿Me podría ayudar?"],["k:Could | s:you | v:speak | x:more slowly?","¿Podría hablar más despacio?"],["q:What | k:does | s:this word | v:mean?","¿Qué significa esta palabra?"]]},{"grupo":"Vida diaria","items":[["q:When | k:did | s:they | v:mow | o:the lawn?","¿Cuándo podaron el césped?"],["q:Where | k:do | s:you | v:live?","¿Dónde vives?"],["q:What | k:do | s:you | v:do | x:for a living?","¿A qué te dedicas?"],["q:What | k:are | s:you | v:doing | x:this weekend?","¿Qué vas a hacer este fin de semana?"],["q:Why | v:is | s:it | o:so expensive?","¿Por qué es tan caro?"]]}],"regla":"En inglés la coma separa los miles y el punto separa los decimales: 1,250.50","numeros":[["15 / 50","fifteen / fifty","Suenan parecido. En fifteen la fuerza va al final; en fifty, al principio.",["fifty / fifteen","five / fifty"]],["101","one hundred one","Hundred no lleva s cuando hay un número delante.",["one thousand one","one hundreds one"]],["1,250","one thousand two hundred fifty","Se lee por bloques, de coma en coma.",["twelve thousand fifty","one hundred twenty-five"]],["250,000","two hundred fifty thousand","Lee el bloque 250 y di thousand en la coma.",["two million fifty thousand","twenty-five thousand"]],["1,250,000","one million two hundred fifty thousand","Primera coma: million. Segunda coma: thousand.",["one billion two hundred fifty thousand","one hundred twenty-five thousand"]],["1,000,000,000","one billion","Cuidado: billion son mil millones, no un billón.",["one million","one trillion"]],["1,000,000,000,000","one trillion","Nuestro billón es trillion en inglés.",["one billion","one hundred billion"]],["3.5","three point five","El punto se dice point.",["three comma five","thirty-five"]],["12.75%","twelve point seven five percent","Después del punto se lee cifra por cifra.",["twelve comma seventy-five percent","one hundred twenty-seven point five percent"]],["1/2","one half","También se dice a half.",["one second","two halves"]],["2/3","two thirds","Con más de una parte, se agrega s.",["three halves","two three"]],["3/4","three quarters","También se dice three fourths.",["four thirds","three fours"]],["2x","twice, double","Twice as much es el doble.",["second","two time"]],["3x","three times","Desde tres, siempre número + times.",["third","three time"]],["$4.99","four ninety-nine","En tiendas casi nadie dice dollars and cents.",["forty-nine ninety","four comma ninety-nine"]],["$1,200","twelve hundred dollars","Muy común al hablar. También: one thousand two hundred.",["twelve thousand dollars","one hundred twenty dollars"]],["7:45","seven forty-five","También: a quarter to eight.",["seven fifteen","a quarter to seven"]],["12/26/2026","December twenty-sixth, twenty twenty-six","En Estados Unidos el mes va primero.",["February sixth, twenty twenty-six","December twentieth, twenty twenty-six"]]],"finanzas":{"palabras":[["revenue","ingresos","💰","Revenue grew this year.","Los ingresos crecieron este año."],["expense","gasto","💸","Rent is our biggest expense.","El arriendo es nuestro mayor gasto."],["profit","ganancia, utilidad","📈","The company made a profit.","La empresa tuvo ganancias."],["loss","pérdida","📉","They reported a loss.","Reportaron una pérdida."],["budget","presupuesto","🧮","We are over budget.","Nos pasamos del presupuesto."],["invoice","factura (de venta)","🧾","I sent the invoice yesterday.","Envié la factura ayer."],["balance sheet","balance general","⚖️","The balance sheet is ready.","El balance general está listo."],["cash flow","flujo de caja","🌊","Cash flow is tight this month.","El flujo de caja está apretado este mes."],["debt","deuda","⛓️","We paid the debt.","Pagamos la deuda."],["owe","deber (dinero)","🫴","They owe us money.","Nos deben dinero."],["tax","impuesto","🏛️","The price does not include tax.","El precio no incluye el impuesto."],["loan","préstamo","🏦","The bank approved the loan.","El banco aprobó el préstamo."]],"preguntas":[["k:Could | s:you | v:send | o:me the invoice?","¿Me podría enviar la factura?"],["q:How much | k:do | s:we | v:owe?","¿Cuánto debemos?"],["q:When | v:is | s:the payment | o:due?","¿Cuándo vence el pago?"],["k:Can | s:we | v:review | o:the numbers?","¿Podemos revisar los números?"],["q:What | v:is | s:the deadline?","¿Cuál es la fecha límite?"]]},"moldes":[{"titulo":"De frase a pregunta","antes":["s:You | v:have | o:a smaller size.","Ustedes tienen una talla más pequeña."],"despues":["k:Do | s:you | v:have | o:a smaller size?","¿Tienen una talla más pequeña?"],"boton":"Convertir en pregunta","nota":"La llave entra al principio y lo demás se queda en su lugar. En español basta con cambiar el tono; en inglés hace falta la llave."},{"titulo":"Decir que no","antes":["s:I | v:have | o:cash.","Tengo efectivo."],"despues":["s:I | k:do | n:not | v:have | o:cash.","No tengo efectivo."],"boton":"Convertir en negación","nota":"Para negar, la llave y not van juntos, justo antes de la acción."},{"titulo":"La llave del pasado","antes":["s:They | v:mowed | o:the lawn.","Podaron el césped."],"despues":["k:Did | s:they | v:mow | o:the lawn?","¿Podaron el césped?"],"boton":"Convertir en pregunta","nota":"Did se lleva el pasado. Por eso mowed vuelve a ser mow."},{"titulo":"Am, is y are","antes":["s:The station | v:is | x:near here.","La estación está cerca de aquí."],"despues":["v:Is | s:the station | x:near here?","¿La estación está cerca de aquí?"],"boton":"Convertir en pregunta","nota":"Con am, is y are no hace falta llave. La acción misma salta adelante."},{"titulo":"Unir dos ideas","antes":["s:The hotel | v:is | o:small.","El hotel es pequeño."],"despues":["s:The hotel | v:is | o:small; | c:however, | s:it | v:is | o:clean.","El hotel es pequeño; sin embargo, es limpio."],"boton":"Agregar otra idea","nota":"El conector es un eslabón: une dos frases completas."}]};
+/* ---------- utilidades ---------- */
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const partes=t=>t.split(' | ').map(p=>({r:p[0],t:p.slice(2)}));
 const plano=t=>partes(t).map(p=>p.t).join(' ');
+const mezcla=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const hoy=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const G={q:'<path d="M8.4 8.6a3.7 3.7 0 1 1 5.4 3.3c-1.2.7-1.8 1.3-1.8 2.8"/><path d="M12 18.6v.1" stroke-width="2.8"/>',
+k:'<circle cx="7.5" cy="12" r="4"/><path d="M11.500 12H21v3.600M17.400 12v2.800"/>',
+s:'<circle cx="12" cy="5.6" r="3"/><path d="M12 8.6V15M6.8 11.4h10.400M12 15l-3.800 6M12 15l3.800 6"/>',
+v:'<path d="M13.2 2.8 5.8 13.400h5L9.800 21.200 18 10.400h-5.400z"/>',
+n:'<circle cx="12" cy="12" r="8"/><path d="M6.4 6.4l11.2 11.2"/>',
+o:'<path d="M4 7.800 12 4l8 3.800v8.400L12 20l-8-3.800zM4 7.800l8 3.800 8-3.800M12 11.600V20"/>',
+x:'<path d="M12 21c4.400-4.400 6.400-7.400 6.400-10.400a6.400 6.400 0 1 0-12.800 0C5.600 13.600 7.600 16.600 12 21z"/><circle cx="12" cy="10.500" r="2.200"/>',
+c:'<rect x="2.500" y="8.500" width="11" height="7" rx="3.500"/><rect x="10.500" y="8.500" width="11" height="7" rx="3.500"/>',
+hoy:'<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>',
+temas:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',
+avance:'<path d="M5 20v-6M12 20V9M19 20V4"/>',visto:'<path d="M5 12.500l4.500 5L19 6.500"/>',
+num:'<path d="M9 4 7 20M17 4l-2 16M4.500 9h16M3.500 15h16"/>',fin:'<path d="M12 3v18M16.500 7.500C15.500 6 13.800 5.500 12 5.500c-2.500 0-4.500 1.200-4.500 3.200 0 4.300 9 2.300 9 6.600 0 2-2 3.200-4.500 3.200-2 0-3.700-.7-4.700-2.200"/>'};
+const N={q:['Pregunta','cuánto, dónde, cuándo'],k:['Llave','do, does, did, can: abre la pregunta'],s:['Quién','la persona o cosa que hace la acción'],v:['Acción','el verbo'],n:['No','not: niega la acción'],o:['Qué','la cosa'],x:['Contexto','cómo, cuándo o dónde'],c:['Conector','une dos ideas']};
 const fig=r=>`<svg viewBox="0 0 24 24" aria-hidden="true">${G[r]}</svg>`;
 const pz=(p,c='')=>`<div class="pz ${p.r} ${c}">${fig(p.r)}<span>${esc(p.t)}</span></div>`;
 const frase=t=>`<div class="frase" lang="en">${partes(t).map(p=>pz(p)).join('')}</div>`;
-const limpio=t=>{t=t.replace(/[?.!]+$/,'');return /^I\b/.test(t)?t:t[0].toLowerCase()+t.slice(1)};
-const norm=s=>s.toLowerCase().replace(/[’`´]/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
-const mezcla=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const siluetas=t=>`<div class="frase solo" role="img" aria-label="Orden: ${partes(t).map(p=>N[p.r][0]).join(', ')}">${partes(t).map(p=>`<div class="pz ${p.r}">${fig(p.r)}</div>`).join('')}</div>`;
+const limpio=t=>{t=t.replace(/[?.!,;]+$/,'');return /^(I|Wi-Fi|Mondays|Sundays|Spanish)\b/.test(t)?t:t[0].toLowerCase()+t.slice(1)};
+
+/* ---------- números en palabras ---------- */
+const U20='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),DEC='  twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+function letras(n){
+  if(n<20)return U20[n];if(n<100)return DEC[Math.floor(n/10)]+(n%10?'-'+U20[n%10]:'');
+  if(n<1000)return U20[Math.floor(n/100)]+' hundred'+(n%100?' '+letras(n%100):'');
+  for(const[v,p]of[[1e9,'billion'],[1e6,'million'],[1e3,'thousand']])if(n>=v)return letras(Math.floor(n/v))+' '+p+(n%v?' '+letras(n%v):'');
+}
+const coma=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+
+/* ---------- comparar respuestas ---------- */
+const CON={"don't":'do not',"doesn't":'does not',"didn't":'did not',"isn't":'is not',"aren't":'are not',"wasn't":'was not',"can't":'can not',cannot:'can not',"i'm":'i am',"it's":'it is',"what's":'what is',"where's":'where is',"when's":'when is',"that's":'that is',"we're":'we are',"they're":'they are',"you're":'you are',"i'd":'i would',wifi:'wi fi',metro:'subway',baggage:'luggage'};
+Object.keys(CON).forEach(k=>{const s=k.replace("'",'');if(s!==k&&!['were','id'].includes(s))CON[s]=CON[k]});
+const norm=s=>s.toLowerCase().replace(/[’`´‘]/g,"'").replace(/\d+/g,x=>+x<1e6?letras(+x):x).replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean).map(w=>CON[w]||w).join(' ');
+const suave=s=>norm(s).replace(/\b(could|may)( i\b)/,'can$2').replace(/\bcould( you\b)/,'can$1');
 const LLAVES=['do','does','did','can','could','may'];
-let cola,i,primera,total,fallos,instala=null;
-const CL='ingles-leccion-1';
-const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify({i,primera,fallos:[...fallos],cola:cola.map(c=>({t:c.t,v:c.v&&c.v.en,q:c.q&&c.q.en,rep:c.rep}))}))}catch(e){}};
-function retoma(){
-  try{
-    const g=JSON.parse(localStorage.getItem(CL));if(!g||!g.i||g.i>=g.cola.length-1)return false;
-    cola=g.cola.map(c=>{const o={t:c.t,rep:c.rep};if(c.v&&!(o.v=L.verbos.find(v=>v.en===c.v)))throw 0;if(c.q&&!(o.q=L.leer.find(q=>q.en===c.q)))throw 0;if(!P[c.t])throw 0;return o});
-    i=g.i;primera=g.primera;fallos=new Set(g.fallos);total=L.verbos.length*2+L.leer.length;pinta();return true;
-  }catch(e){return false}
+function dist(a,b){const d=[...Array(a.length+1)].map((_,x)=>[x]);for(let y=0;y<=b.length;y++)d[0][y]=y;for(let x=1;x<=a.length;x++)for(let y=1;y<=b.length;y++)d[x][y]=Math.min(d[x-1][y]+1,d[x][y-1]+1,d[x-1][y-1]+(a[x-1]!==b[y-1]));return d[a.length][b.length]}
+const casi=(a,b)=>b.length>3&&a!==b&&dist(a,b)<=(b.length>5?2:1);
+
+/* ---------- elementos que se aprenden ---------- */
+const I={},ORD={v:[],p:[],q:[],n:[],c:[],f:[]},TIPO={v:'Verbos',p:'Palabras',q:'Preguntas',n:'Números',c:'Conectores',f:'Finanzas'};
+const pon=(t,id,o)=>{I[id]={id,t,...o};ORD[t].push(id);return id};
+[...D.primero.map(e=>D.verbos.find(v=>v.en===e)),...D.verbos.filter(v=>!D.primero.includes(v.en))].forEach(v=>pon('v','v:'+v.en,v));
+const deVerbo={};D.verbos.forEach(v=>deVerbo[plano(v.ejemplos[1][0])]='v:'+v.en);
+const palabra=(t,g)=>w=>pon(t,t+':'+w[0],{en:w[0],es:w[1],figura:w[2],ej:w[3],ejes:w[4],g,modo:'palabra'});
+const pregunta=(t,g)=>q=>{const e=plano(q[0]);return deVerbo[e]||pon(t,(t==='q'?'q:':'fq:')+e,{en:e,frase:q[0],es:q[1],g,modo:'pregunta'})};
+const NOMBRES=['Aeropuerto y transporte','Hotel','Restaurante','Compras, precios y tallas','Calle y direcciones','Casa y vida diaria'];
+const SIT=NOMBRES.map((n,k)=>({n,figura:'✈️ 🛎️ 🍽️ 🛍️ 🗺️ 🏡'.split(' ')[k],palabras:D.palabras[k].items.map(palabra('p',k)),preguntas:D.preguntas[k].items.map(pregunta('q',k))}));
+D.numeros.forEach(n=>pon('n','n:'+n[0],{en:n[1],num:n[0],nota:n[2],otras:n[3],modo:'numero'}));
+D.conectores.forEach((c,k)=>['formal','informal'].forEach(r=>pon('c','c:'+c[r],{en:c[r],es:c.es,ej:c['ej_'+r],ejes:c.ej_es,ojo:c.ojo,reg:r==='formal'?'Formal':'Cotidiano',par:c[r==='formal'?'informal':'formal'],k,modo:'palabra'})));
+const FIN={palabras:D.finanzas.palabras.map(palabra('f','fin')),preguntas:D.finanzas.preguntas.map(pregunta('f','fin'))};
+Object.values(I).forEach(x=>{if(x.t==='v')x.modo='verbo'});
+
+/* ---------- estado guardado ---------- */
+const CL='ingles-v2',vacio=()=>({v:2,c:{},dias:[],moldes:0,finanzas:false,ses:null});
+let E=vacio();
+const valida=g=>{
+  if(!g||g.v!==2||typeof g.c!=='object'||!g.c||!Array.isArray(g.dias))return null;
+  const n=vacio();for(const[k,c]of Object.entries(g.c))if(I[k]&&c&&['s','d','r','l','u','v','nace'].every(x=>Number.isFinite(c[x]))&&c.s>0)n.c[k]={s:c.s,d:c.d,r:c.r,l:c.l,u:c.u,v:c.v,nace:c.nace};
+  n.dias=[...new Set(g.dias.filter(Number.isInteger))].sort((a,b)=>a-b);n.moldes=Math.min(D.moldes.length,Math.max(0,g.moldes|0));n.finanzas=!!g.finanzas;
+  const s=g.ses;if(s&&Array.isArray(s.pasos)&&s.pasos.length&&s.pasos.every(p=>p&&P[p.t]&&(!p.id||I[p.id])&&(p.t!=='molde'||D.moldes[p.m]))&&s.i>=0&&s.i<s.pasos.length&&s.pasos[s.i].t!=='fin')n.ses=s;
+  return n;
+};
+const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(E))}catch(e){}};
+
+/* ---------- repaso: FSRS-5, parámetros por defecto, 90% de recuerdo ---------- */
+const W=[.40255,1.18385,3.173,15.69105,7.1949,.5345,1.4604,.0046,1.54575,.1192,1.01925,1.9395,.11,.29605,2.2698,.2315,2.9898,.51655,.6621];
+const lim=(x,a,b)=>Math.min(b,Math.max(a,x)),D0=g=>lim(W[4]-Math.exp(W[5]*(g-1))+1,1,10);
+function repasa(c,g,dia){
+  if(!c)c={s:W[g-1],d:D0(g),r:0,l:0,nace:dia};
+  else{
+    const el=dia-c.u,R=Math.pow(1+19/81*Math.max(0,el)/c.s,-.5),olvido=Math.min(c.s,W[11]*Math.pow(c.d,-W[12])*(Math.pow(c.s+1,W[13])-1)*Math.exp(W[14]*(1-R)));
+    let s=c.s;
+    if(g===1)s=olvido;
+    else if(el>0)s=c.s*(1+Math.exp(W[8])*(11-c.d)*Math.pow(c.s,-W[9])*(Math.exp(W[10]*(1-R))-1)*(g===2?W[15]:1));
+    let d=c.d;if(el>0||g===1){d=c.d-W[6]*(g-3)*(10-c.d)/9;d=lim(W[7]*(W[4]-Math.exp(3*W[5])+1)+(1-W[7])*d,1,10)}
+    c={...c,s:Math.max(.1,s),d};
+  }
+  c.u=dia;c.r++;if(g===1)c.l++;c.v=dia+lim(Math.round(c.s),1,365);return c;
 }
-function inicio(){
-  const V=L.verbos;cola=[{t:'portada'},{t:'molde'}];
-  V.forEach(v=>cola.push({t:'ficha',v},{t:'arma',v}));
-  const orden=mezcla(V);if(orden[0]===V[V.length-1])orden.push(orden.shift());
-  orden.forEach(v=>cola.push({t:'escribe',v}));
-  L.leer.forEach(q=>cola.push({t:'lee',q}));
-  cola.push({t:'fin'});i=0;primera=0;fallos=new Set();total=V.length*2+L.leer.length;pinta();
+const estado=id=>{const c=E.c[id];return!c?0:c.s<21?1:2},ETI=['Nueva','En repaso','Sabida'];
+const badge=id=>`<span class="est ${estado(id)===2?'sab':''}">${ETI[estado(id)]}</span>`;
+
+/* ---------- armar sesiones ---------- */
+const NUEVAS=5,TOPE=20;
+const activos=()=>Object.keys(I).filter(id=>I[id].t!=='f'||E.finanzas);
+const vencidas=()=>activos().filter(id=>E.c[id]&&E.c[id].v<=hoy()).sort((a,b)=>E.c[a].v-E.c[b].v||E.c[a].s-E.c[b].s);
+function elige(n){
+  const tipos=Object.keys(ORD).filter(t=>t!=='f'||E.finanzas),q={},h={};
+  tipos.forEach(t=>{q[t]=ORD[t].filter(id=>!E.c[id]);h[t]=ORD[t].length-q[t].length});
+  const out=[];while(out.length<n){
+    const t=tipos.filter(t=>q[t].length).sort((a,b)=>(h[a]+1)/ORD[a].length/(a==='v'?2.2:1)-(h[b]+1)/ORD[b].length/(b==='v'?2.2:1))[0];
+    if(!t)break;out.push(q[t].shift());h[t]++;
+  }return out;
 }
-function pinta(){
+const nuevasHoy=()=>Math.max(0,NUEVAS-Object.values(E.c).filter(c=>c.nace===hoy()).length);
+const recuerda=id=>{const x=I[id],r=E.c[id]?.r||0;return x.modo==='verbo'?{t:'escribe',id,e:[1,0,2][r%3]}:x.modo==='pregunta'?{t:'escribe',id}:x.modo==='numero'?{t:'escoge',id,cal:1}:{t:'falta',id}};
+function crea(viejas,nuevas,tipo,volver){
+  const p=[];
+  if(tipo==='dia'&&nuevas.length&&E.moldes<D.moldes.length)p.push({t:'molde',m:E.moldes});
+  viejas.forEach(id=>p.push(recuerda(id)));
+  nuevas.forEach(id=>{const m=I[id].modo;p.push(...(m==='pregunta'?[{t:'escoge',id},{t:'arma',id}]:m==='verbo'?[{t:'ficha',id},{t:'arma',id}]:m==='numero'?[{t:'ficha',id}]:[{t:'ficha',id},{t:'escoge',id}]))});
+  let fin=mezcla(nuevas);if(fin.length>1&&fin[0]===nuevas[nuevas.length-1])fin.push(fin.shift());
+  fin.forEach(id=>p.push(recuerda(id)));p.push({t:'fin'});
+  E.ses={pasos:p,i:0,ok:0,tot:0,mal:[],tipo,volver:volver||'#/',nuevas:nuevas.length,viejas:viejas.length};guarda();ve('#/sesion');
+}
+const sesionHoy=extra=>crea(extra?[]:vencidas().slice(0,TOPE),elige(extra?NUEVAS:nuevasHoy()),'dia');
+function practica(ids){
+  ids=[...new Set(ids)];const n=ids.filter(id=>!E.c[id]).slice(0,5),v=ids.filter(id=>E.c[id]).sort((a,b)=>E.c[a].s-E.c[b].s).slice(0,8-n.length);
+  const ir=()=>crea(v,n,'practica',location.hash);
+  if(E.ses&&E.ses.i>0)pregunta2('Tienes una sesión a medias','Si empiezas esta práctica, la otra se cierra. Lo que ya respondiste queda guardado.','Empezar práctica',ir);else ir();
+}
+function califica(paso,g){
+  const s=E.ses;if(paso.hecho)return;paso.hecho=1;
+  if(!paso.rep){s.tot++;if(g===3)s.ok++}
+  if(g<3&&!s.mal.includes(paso.id))s.mal.push(paso.id);
+  if(!paso.rep&&(paso.cal||paso.t==='escribe'||paso.t==='falta'))E.c[paso.id]=repasa(E.c[paso.id],g,hoy());
   guarda();
-  const p=Math.round(i/(cola.length-1)*100),b=document.querySelector('.pista');b.firstChild.style.width=p+'%';b.setAttribute('aria-valuenow',p);
-  avisa('');acciones([]);P[cola[i].t](cola[i]);scrollTo(0,0);
-  const h=$('m').querySelector('h1');if(h&&i&&cola[i].t!=='escribe'){h.tabIndex=-1;h.focus({preventScroll:true})}
 }
-const sigue=()=>{i++;pinta()};
-function acciones(l){$('acc').innerHTML='';l.forEach(([txt,fn,sec])=>{const b=document.createElement('button');b.className=sec?'se':'pr';b.textContent=txt;b.onclick=fn;$('acc').append(b)});return $('acc').lastChild}
-function avisa(tit,txt='',bien){$('aviso').innerHTML=tit?`<b class="${bien?'bien':'mal'}">${esc(tit)}</b>${txt}`:''}
-function gana(paso,txt=''){if(!paso.fallo&&!paso.rep)primera++;avisa('Correcto',txt,true);acciones([['Seguir',sigue]]).focus()}
-const P={
-portada(){
-  $('m').innerHTML=`<h1>${esc(L.titulo)}</h1><p>Cinco preguntas para usar en cualquier tienda. Primero las ves, luego las ordenas y al final las escribes.</p><p>Cada figura dice qué va en ese lugar:</p>${frase('q:How much | k:does | s:it | v:cost?')}<p class="m">¿Cuánto cuesta?</p>`;
-  acciones([...(instala?[['Instalar',async()=>{const e=instala;instala=null;e.prompt();await e.userChoice;pinta()},1]]:[]),['Empezar',sigue]]);
+const otraVez=paso=>{const s=E.ses;s.pasos.splice(Math.min(s.i+3,s.pasos.length-1),0,{t:paso.t,id:paso.id,e:paso.e,rep:1});guarda()};
+
+/* ---------- navegación ---------- */
+const ve=h=>{if(location.hash===h)rutea();else location.hash=h};
+const NAV=[['#/','hoy','Hoy'],['#/temas','temas','Temas'],['#/avance','avance','Avance']];
+let foco=false,instala=null;
+function acciones(l){const a=$('acc');a.innerHTML='';l.forEach(([txt,fn,sec])=>{const b=document.createElement('button');b.className=sec?'se':'pr';b.textContent=txt;b.onclick=fn;a.append(b)});pie();return a.lastChild}
+const pie=()=>$('pie').classList.toggle('vacio',!$('acc').firstChild&&!$('aviso').firstChild);
+function avisa(tit,txt='',bien){$('aviso').innerHTML=tit?`<b class="g ${bien?'bien':'mal2'}">${esc(tit)}</b>${txt}`:'';pie()}
+function muestra(html){$('m').onclick=null;$('m').innerHTML=html;avisa('');acciones([]);scrollTo(0,0);const h=$('m').querySelector('h1');if(h&&foco){h.tabIndex=-1;h.focus({preventScroll:true})}foco=true}
+function rutea(){
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  const [r,a]=decodeURIComponent(location.hash.replace(/^#\//,'')).split('/'),ses=r==='sesion'||r==='cifras';
+  if(r==='sesion'&&!E.ses){history.replaceState(null,'','#/');return rutea()}
+  document.body.classList.toggle('fuera',!ses);$('barra').hidden=!ses;$('nav').hidden=ses;
+  const act=!r?'#/':r==='avance'?'#/avance':'#/temas';
+  $('nav').innerHTML=NAV.map(([h,g,n])=>`<a href="${h}" ${h===act?'aria-current="page"':''}>${fig(g)}${n}</a>`).join('');
+  (V[r||'hoy']||V.hoy)(a);
+}
+function pregunta2(t,p,si,fn){$('ct').textContent=t;$('cp').textContent=p;$('csi').textContent=si;$('csi').onclick=()=>{$('conf').close();fn()};$('conf').showModal()}
+
+/* ---------- pantallas ---------- */
+const volver=(h,n)=>`<a class="volver" href="${h}">‹ ${n}</a>`;
+const fila=(h,e,t,s,d='')=>`<li><a class="fila" href="${h}"><span class="e" aria-hidden="true">${e}</span><div><b>${t}</b><span class="m ch">${s}</span></div>${d}</a></li>`;
+const filaPal=id=>{const x=I[id];return`<li><div class="fila"><span class="e" aria-hidden="true">${x.figura}</span><div><b lang="en">${x.en}</b>${x.es}<br><span lang="en" class="ch">${x.ej}</span><br><span class="m ch">${x.ejes}</span></div>${badge(id)}</div></li>`};
+const filaPreg=id=>{const x=I[id],f=x.frase||x.ejemplos[1][0],e=x.frase?x.es:x.ejemplos[1][1];return`<div class="hoja"><b>${e}</b>${frase(f)}${badge(id)}</div>`};
+const semana=()=>{const h=hoy(),d=(h+3)%7,L='LMMJVSD';return`<ul class="sem" aria-label="Esta semana">${[...L].map((l,k)=>{const x=h-d+k,s=E.dias.includes(x);return`<li class="${x===h?'hoy':''}">${l}<span hidden>${s?' hecho':''}</span>${s?fig('visto'):''}</li>`}).join('')}</ul>`};
+const racha=()=>{let h=hoy(),n=0;if(!E.dias.includes(h))h--;while(E.dias.includes(h)){n++;h--}return n};
+const cuenta=ids=>ids.filter(id=>E.c[id]).length;
+const V={
+hoy(){
+  const rep=vencidas(),r=Math.min(TOPE,rep.length),son=elige(nuevasHoy()),n=son.length,s=E.ses,hecho=E.dias.includes(hoy()),primera=!Object.keys(E.c).length;
+  const inst=instala?[['Instalar',async()=>{const e=instala;instala=null;e.prompt();await e.userChoice;rutea()},1]]:[];
+  if(s&&s.i>0){
+    muestra(`<h1>Sigue donde ibas</h1><p>Te quedan ${pl(s.pasos.length-1-s.i,'paso','pasos')} de tu sesión.</p>${semana()}`);
+    return void acciones([...inst,['Continuar',()=>ve('#/sesion')]]);
+  }
+  if(!r&&!n||hecho&&!r){
+    const quedan=elige(NUEVAS).length,man=activos().filter(id=>E.c[id]&&E.c[id].v===hoy()+1).length;
+    muestra(`<h1>Listo por hoy</h1><p>${man?`Mañana te esperan ${pl(man,'repaso','repasos')}.`:'Mañana no hay repasos pendientes.'}</p>${semana()}<p class="m">${pl(racha(),'día seguido','días seguidos')}</p>`);
+    return void acciones([...inst,...(quedan?[[`Aprender ${quedan} más`,()=>sesionHoy(true),1]]:[])]);
+  }
+  muestra(`<h1>${primera?'Tu primera sesión':'Hoy'}</h1>${primera?'<p>Primero ves cada palabra con su figura, luego la practicas y al final la escribes.</p>':''}<div class="plan">${r?`<b>${r}</b><span>${r===1?'repaso':'repasos'}</span>`:''}${n?`<b>${n}</b><span>${n===1?'nueva':'nuevas'}</span>`:''}</div>${n?`<ul class="hoyson" lang="en">${son.map(id=>`<li>${esc(I[id].num||I[id].en)}</li>`).join('')}</ul>`:''}${semana()}${racha()?`<p class="m">${pl(racha(),'día seguido','días seguidos')}</p>`:''}`);
+  acciones([...inst,['Empezar',()=>sesionHoy()]]);
 },
-molde(){
-  const a=L.molde.afirma,q=L.molde.pregunta,A=partes(a[0]);
-  $('m').innerHTML=`<h1>De frase a pregunta</h1><p id="mt">Así se dice algo:</p><div id="mf">${frase(a[0])}</div><p class="es" id="me">${a[1]}</p><p id="mn" class="m">Orden: quién, acción, qué.</p>`;
-  acciones([['Convertir en pregunta',()=>{
-    $('mt').textContent='Entra la llave al principio:';
-    $('mf').innerHTML=`<div class="frase" lang="en">${partes(q[0]).map((p,n)=>pz(p,n?'':'entra')).join('')}</div>`;
-    $('me').textContent=q[1];$('mn').className='nota';$('mn').textContent='Lo demás se queda en su lugar. En español basta con cambiar el tono; en inglés hace falta la llave.';
-    acciones([['Entendido',sigue]]).focus();
+temas(){
+  const t=(ids)=>`${cuenta(ids)} de ${ids.length} aprendidos`,sv=SIT.flatMap(s=>[...s.palabras,...s.preguntas]);
+  muestra(`<h1>Temas</h1><ul class="lista">${fila('#/verbos',fig('v'),'Verbos',t(ORD.v))}${fila('#/conectores',fig('c'),'Conectores',t(ORD.c))}${fila('#/situaciones',fig('x'),'Situaciones',t([...new Set(sv)]))}${fila('#/numeros',fig('num'),'Números',t(ORD.n))}${fila('#/finanzas',fig('fin'),'Finanzas',t(ORD.f))}${fila('#/moldes',fig('k'),'Figuras y moldes','Cómo se arma una frase')}</ul>`);
+},
+verbos(){muestra(`${volver('#/temas','Temas')}<h1>Verbos</h1><ul class="lista">${ORD.v.map(id=>fila('#/verbo/'+encodeURIComponent(I[id].en),I[id].figura,`<span lang="en">${I[id].en}</span>`,I[id].es,badge(id))).join('')}</ul>`)},
+verbo(a){
+  const x=I['v:'+a];if(!x)return ve('#/verbos');
+  muestra(`${volver('#/verbos','Verbos')}<div class="dib" aria-hidden="true">${x.figura}</div><h1 class="verbo" lang="en">${x.en}</h1><p>${x.es}<br><span class="m">Pasado: <b lang="en">${x.pasado}</b></span></p>${['Afirmar','Preguntar','Negar'].map((n,k)=>`<h2>${n}</h2>${frase(x.ejemplos[k][0])}<p>${x.ejemplos[k][1]}</p>`).join('')}<p class="nota">${x.ojo}</p>`);
+  acciones([['Practicar',()=>practica([x.id])]]);
+},
+conectores(){
+  muestra(`${volver('#/temas','Temas')}<h1>Conectores</h1><p>La misma idea, en versión formal y cotidiana.</p>${D.conectores.map(c=>`<div class="hoja"><b>${c.es}</b><div class="dos">${['formal','informal'].map(r=>`<div><span class="tag">${r==='formal'?'Formal':'Cotidiano'} · ${ETI[estado('c:'+c[r])]}</span><div class="es" lang="en">${c[r]}</div><div lang="en">${c['ej_'+r]}</div></div>`).join('')}</div><p class="m" style="margin:10px 0">${c.ej_es}</p><p class="ch" style="margin:0">${c.ojo}</p></div>`).join('')}`);
+  acciones([['Practicar',()=>practica(ORD.c)]]);
+},
+situaciones(){muestra(`${volver('#/temas','Temas')}<h1>Situaciones</h1><ul class="lista">${SIT.map((s,k)=>{const ids=[...s.palabras,...s.preguntas];return fila('#/situacion/'+k,s.figura,s.n,`${cuenta(ids)} de ${ids.length} aprendidos`)}).join('')}</ul>`)},
+situacion(a){
+  const s=SIT[a];if(!s)return ve('#/situaciones');
+  muestra(`${volver('#/situaciones','Situaciones')}<h1>${s.n}</h1><h2>Preguntas</h2>${s.preguntas.map(filaPreg).join('')}<h2>Palabras</h2><ul class="lista">${s.palabras.map(filaPal).join('')}</ul>`);
+  acciones([['Practicar',()=>practica([...s.preguntas,...s.palabras])]]);
+},
+numeros(){
+  muestra(`${volver('#/temas','Temas')}<h1>Números</h1><p class="nota">${D.regla}</p><h2>Practicar cifras</h2><ul class="lista">${CIF.map((c,k)=>fila('#/cifras/'+k,fig('num'),c.n,c.d)).join('')}</ul><h2>Cómo se leen</h2><ul class="lista">${ORD.n.map(id=>`<li><div class="fila"><div><b>${I[id].num}</b><span lang="en">${I[id].en}</span><br><span class="m ch">${I[id].nota}</span></div>${badge(id)}</div></li>`).join('')}</ul>`);
+},
+finanzas(){
+  muestra(`${volver('#/temas','Temas')}<h1>Finanzas</h1><label class="sw"><input type="checkbox" id="sf" ${E.finanzas?'checked':''}>Incluir finanzas en mi sesión diaria</label><h2>Preguntas</h2>${FIN.preguntas.map(filaPreg).join('')}<h2>Palabras</h2><ul class="lista">${FIN.palabras.map(filaPal).join('')}</ul>`);
+  $('sf').onchange=e=>{E.finanzas=e.target.checked;guarda()};
+  acciones([['Practicar',()=>practica(mezclaPar(FIN.palabras,FIN.preguntas))]]);
+},
+moldes(){muestra(`${volver('#/temas','Temas')}<h1>Figuras y moldes</h1><p>Cada figura dice qué va en ese lugar.</p><div class="ley">${leyenda()}</div>${D.moldes.map(m=>`<h2>${m.titulo}</h2>${frase(m.antes[0])}<p class="m">${m.antes[1]}</p>${frase(m.despues[0])}<p class="m">${m.despues[1]}</p><p class="nota">${m.nota}</p>`).join('')}`)},
+avance(){
+  const dif=Object.keys(E.c).filter(id=>E.c[id].l>0).sort((a,b)=>E.c[b].l-E.c[a].l||E.c[a].s-E.c[b].s).slice(0,6),r=racha();
+  muestra(`<h1>Tu avance</h1><p>${r?pl(r,'día seguido','días seguidos')+'. ':''}${pl(E.dias.length,'día','días')} en total.</p>${semana()}<h2>Lo que llevas</h2>${Object.keys(ORD).map(t=>{const ids=ORD[t],a=ids.filter(i=>estado(i)===1).length,s=ids.filter(i=>estado(i)===2).length;return`<div style="margin:14px 0"><div style="display:flex;justify-content:space-between"><span>${TIPO[t]}</span><span class="m">${a+s} de ${ids.length}</span></div><div class="barrita" aria-hidden="true"><i class="sab" style="width:${s/ids.length*100}%"></i><i style="width:${a/ids.length*100}%"></i></div></div>`}).join('')}<p class="m ch">Amarillo: en repaso. Verde: ya la recuerdas por tres semanas o más.</p>${dif.length?`<h2>Las que más te cuestan</h2><ul class="lista">${dif.map(id=>`<li><div class="fila"><div><b lang="en">${I[id].en}</b><span class="m ch">${I[id].es||I[id].num}</span></div><span class="est">${pl(E.c[id].l,'fallo','fallos')}</span></div></li>`).join('')}</ul>`:''}<h2>Copia de seguridad</h2><p>Tu avance está solo en este teléfono. Guarda una copia por si lo cambias.</p><div class="acc"><button class="se" id="exp">Guardar copia</button><button class="se" id="imp">Restaurar</button></div><input type="file" id="arch" accept=".json,application/json" hidden><p id="cop" role="status" class="m" style="margin-top:12px"></p>`);
+  if(dif.length)acciones([['Practicar las difíciles',()=>practica(dif)]]);
+  $('exp').onclick=()=>{const d=new Date(),n=`ingles-copia-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...E,ses:null})],{type:'application/json'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('cop').textContent='Copia guardada en Descargas: '+n};
+  $('imp').onclick=()=>$('arch').click();
+  $('arch').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let g=null;try{g=valida(JSON.parse(await f.text()))}catch(_){}
+    if(!g)return void($('cop').textContent='Ese archivo no es una copia de esta app. Busca uno que empiece por ingles-copia.');
+    pregunta2('¿Restaurar esta copia?',`La copia tiene ${pl(Object.keys(g.c).length,'elemento aprendido','elementos aprendidos')}. Reemplaza tu avance actual, que tiene ${Object.keys(E.c).length}.`,'Restaurar',()=>{E=g;guarda();rutea();$('cop').textContent='Avance restaurado.'})};
+},
+sesion(){
+  const s=E.ses,p=s.pasos[s.i];barra(s.i/(s.pasos.length-1));P[p.t](p,I[p.id]);guarda();
+},
+cifras(a){const c=CIF[a];if(!c)return ve('#/numeros');ronda={c,i:0,ok:0,n:8};cifra()}
+};
+const mezclaPar=(a,b)=>a.flatMap((x,k)=>b[k]?[x,b[k]]:[x]);
+const leyenda=()=>Object.keys(N).map(r=>`<div class="pz ${r}">${fig(r)}</div><div><b>${N[r][0]}</b><br><span class="m ch">${N[r][1]}</span></div>`).join('');
+const barra=x=>{const b=document.querySelector('.pista'),v=Math.round(x*100);b.firstChild.style.width=v+'%';b.setAttribute('aria-valuenow',v)};
+const sigue=()=>{E.ses.i++;guarda();V.sesion()};
+function gana(paso,g,txt=''){califica(paso,g);avisa('Correcto',txt,true);acciones([['Seguir',sigue]]).focus({preventScroll:true})}
+const hueco=(x,lleno)=>x.ej.replace(new RegExp('\\b'+x.en+'(?=s?\\b)','i'),m=>lleno?`<u>${m}</u>`:'<span class="raya" role="img" aria-label="espacio"></span>');
+
+/* ---------- pasos de la sesión ---------- */
+const P={
+molde(p){
+  const m=D.moldes[p.m];
+  muestra(`<h1>${m.titulo}</h1><div id="mf">${frase(m.antes[0])}</div><p class="es" id="me">${m.antes[1]}</p><p id="mn" hidden class="nota">${m.nota}</p>`);
+  acciones([[m.boton,()=>{
+    const A=new Set(partes(m.antes[0]).map(q=>q.r));
+    $('mf').innerHTML=`<div class="frase" lang="en">${partes(m.despues[0]).map(q=>pz(q,A.has(q.r)?'':'entra')).join('')}</div>`;$('me').textContent=m.despues[1];$('mn').hidden=false;
+    acciones([['Entendido',()=>{E.moldes=Math.max(E.moldes,p.m+1);sigue()}]]).focus({preventScroll:true});
   }]]);
 },
-ficha({v}){
-  $('m').innerHTML=`<svg class="dib" viewBox="0 0 48 48" aria-hidden="true">${DIB[v.dibujo]}</svg><h1 class="verbo" lang="en">${v.en}</h1><p class="m">${v.es}</p>${frase(v.frase)}<p class="es">${v.trad}</p><p class="nota">${v.nota}</p>`;
-  acciones([['Ahora ordénala',sigue]]);
+ficha(p,x){
+  if(x.modo==='numero')muestra(`<h1 class="verbo">${x.num}</h1><p class="es" lang="en" style="margin-top:14px">${x.en}</p><p class="nota">${x.nota}</p>`);
+  else if(x.modo==='verbo')muestra(`<div class="dib" aria-hidden="true">${x.figura}</div><h1 class="verbo" lang="en">${x.en}</h1><p class="m">${x.es}</p>${frase(x.ejemplos[1][0])}<p class="es">${x.ejemplos[1][1]}</p><p class="nota">${x.ojo}</p>`);
+  else muestra(`${x.figura?`<div class="dib" aria-hidden="true">${x.figura}</div>`:`<p class="tag">${x.reg}</p>`}<h1 class="verbo" lang="en">${x.en}</h1><p class="m">${x.es}</p><p class="ej" lang="en">${hueco(x,1)}</p><p class="m">${x.ejes}</p>${x.ojo?`<p class="nota">${x.reg==='Formal'?'En una charla se dice':'En algo formal se dice'} <b lang="en">${x.par}</b>. ${x.ojo}</p>`:''}`);
+  acciones([['Seguir',sigue]]);
 },
-arma(paso){
-  const v=paso.v,S=partes(v.frase).map(p=>({r:p.r,t:limpio(p.t)}));
-  let T=mezcla([...S.map(p=>p.t),v.trampa]);while(S.every((p,n)=>T[n]===p.t))T=mezcla(T);
-  const puesto=S.map(()=>null);
-  $('m').innerHTML=`<h1>Ordena la pregunta</h1><p class="es">${v.trad}</p><div class="frase" id="hu" lang="en"></div><p class="m">Toca las palabras en orden. Sobra una.</p><div class="fichas" id="fi" lang="en"></div>`;
-  let mal=[];
-  const dib=()=>{
-    $('hu').innerHTML=S.map((p,n)=>`<button class="pz ${p.r} ${puesto[n]===null?'hueco':''} ${mal.includes(n)?'mal':''}" data-h="${n}" ${puesto[n]===null?'disabled':''} aria-label="${N[p.r][0]}: ${puesto[n]===null?'vacío':esc(T[puesto[n]])+', quitar'}">${fig(p.r)}<b>${puesto[n]===null?'':esc(T[puesto[n]])}</b></button>`).join('');
-    $('fi').innerHTML=T.map((t,n)=>`<button class="ficha" data-f="${n}" ${puesto.includes(n)?'disabled':''}>${esc(t)}</button>`).join('');
-    const c=$('acc').firstChild;if(c)c.disabled=puesto.includes(null);
-  };
+escoge(p,x){
+  let titulo,cuerpo,bien,ops,nota='',en=false;
+  if(x.modo==='numero'){titulo='¿Cómo se lee?';cuerpo=`<p class="verbo" style="font-weight:700">${x.num}</p>`;bien=x.en;ops=x.otras;nota=x.nota;en=true}
+  else if(x.modo==='pregunta'){titulo='¿Qué te preguntan?';cuerpo=`<p>Guíate por las figuras.</p>${frase(x.frase)}`;bien=x.es;ops=mezcla((x.t==='f'?FIN:SIT[x.g]).preguntas.map(id=>I[id].frase?I[id].es:I[id].ejemplos[1][1]).filter(e=>e!==bien)).slice(0,2)}
+  else{titulo='Completa la frase';cuerpo=`${x.reg?`<p class="tag">${x.reg}</p>`:''}<p class="ej" lang="en">${hueco(x)}</p><p class="m">${x.ejes}</p>`;bien=x.en;en=true;
+    ops=mezcla(x.t==='c'?ORD.c.filter(i=>I[i].k!==x.k&&I[i].reg===x.reg).map(i=>I[i].en):(x.t==='f'?FIN:SIT[x.g]).palabras.map(i=>I[i].en).filter(e=>e!==bien)).slice(0,2)}
+  const O=mezcla([bien,...ops]);
+  muestra(`<h1>${titulo}</h1>${cuerpo}<div ${en?'lang="en"':''}>${O.map((o,k)=>`<button class="op" data-o="${k}">${esc(o)}</button>`).join('')}</div>`);
   $('m').onclick=e=>{
-    if(cola[i]!==paso||paso.ok)return;
-    const f=e.target.closest('[data-f]'),h=e.target.closest('[data-h]');
-    if(f){const n=puesto.indexOf(null);if(n<0)return;puesto[n]=+f.dataset.f}else if(h)puesto[+h.dataset.h]=null;else return;
-    mal=[];avisa('');dib();
-    const b=$('fi').querySelector('button:not(:disabled)');if(puesto.includes(null)){if(f&&b)b.focus({preventScroll:true})}else $('acc').firstChild.focus({preventScroll:true});
+    const b=e.target.closest('[data-o]');if(!b||p.hecho)return;const ok=O[b.dataset.o]===bien;
+    $('m').querySelectorAll('.op').forEach((q,k)=>{q.disabled=true;if(O[k]===bien)q.classList.add('si')});
+    if(ok)return gana(p,3,nota);
+    b.classList.add('no');califica(p,1);if(p.cal||x.modo!=='pregunta')otraVez(p);
+    avisa('Era otra',nota||(x.modo==='pregunta'?'Fíjate en la primera figura y en el rayo. Ahora la vas a ordenar.':`Aquí va <b lang="en">${esc(bien)}</b>.`));acciones([['Seguir',sigue]]).focus({preventScroll:true});
+  };
+},
+arma(p,x){
+  const f=x.frase||x.ejemplos[1][0],es=x.frase?x.es:x.ejemplos[1][1],S=partes(f).map(q=>({r:q.r,t:limpio(q.t)})),tr=x.trampa;
+  let T=mezcla([...S.map(q=>q.t),...(tr?[tr]:[])]);for(let z=0;z<9&&S.every((q,k)=>T[k]===q.t);z++)T=mezcla(T);
+  const puesto=S.map(()=>null);let mal=[],err=0;
+  muestra(`<h1>Ordena la pregunta</h1><p class="es">${es}</p><div class="frase" id="hu" lang="en"></div><p class="m" id="ay">Toca las palabras en orden.${tr?' Sobra una.':''}</p><div class="fichas" id="fi" lang="en"></div>`);
+  const dib=()=>{
+    $('hu').innerHTML=S.map((q,k)=>`<button class="pz ${q.r} ${puesto[k]===null?'hueco':''} ${mal.includes(k)?'mal':''}" data-h="${k}" ${puesto[k]===null?'disabled':''} aria-label="${N[q.r][0]}: ${puesto[k]===null?'vacío':esc(T[puesto[k]])+', quitar'}">${fig(q.r)}<b>${puesto[k]===null?'':esc(T[puesto[k]])}</b></button>`).join('');
+    $('fi').innerHTML=T.map((t,k)=>`<button class="ficha" data-f="${k}" ${puesto.includes(k)?'disabled':''}>${esc(t)}</button>`).join('');
+    const c=$('acc').firstChild;if(c)c.disabled=puesto.includes(null);
+  },alSig=()=>{const b=$('fi').querySelector('button:not(:disabled)');if(b)b.focus({preventScroll:true})};
+  $('m').onclick=e=>{
+    if(p.hecho)return;const a=e.target.closest('[data-f]'),h=e.target.closest('[data-h]');
+    if(a){const k=puesto.indexOf(null);if(k<0)return;puesto[k]=+a.dataset.f}else if(h)puesto[+h.dataset.h]=null;else return;
+    mal=[];avisa('');dib();puesto.includes(null)?alSig():$('acc').firstChild.focus({preventScroll:true});
   };
   acciones([['Comprobar',()=>{
-    mal=S.map((p,n)=>T[puesto[n]]===p.t?-1:n).filter(n=>n>=0);
-    if(!mal.length){paso.ok=true;$('hu').innerHTML=partes(v.frase).map(p=>pz(p)).join('');$('fi').innerHTML='';$('m').querySelector('.m').hidden=true;return gana(paso)}
-    paso.fallo=true;fallos.add(v.en);
-    const n=mal[0],usa=puesto.some(x=>T[x]===v.trampa);
-    avisa('Todavía no',usa?`<span lang="en">${v.trampa}</span> no va con la llave. El verbo queda simple: <b style="display:inline;font-size:inherit" lang="en">${esc(v.en.split(' ')[0])}</b>.`:`Mira la figura «${N[S[n].r][0].toLowerCase()}»: ${N[S[n].r][1]}.`);
-    mal.forEach(n=>puesto[n]=null);dib();const b=$('fi').querySelector('button:not(:disabled)');if(b)b.focus({preventScroll:true});
+    mal=S.map((q,k)=>T[puesto[k]]===q.t?-1:k).filter(k=>k>=0);
+    if(!mal.length){$('hu').innerHTML=partes(f).map(q=>pz(q)).join('');$('fi').innerHTML='';$('ay').hidden=true;return gana(p,err?2:3)}
+    err++;const k=mal[0];
+    avisa('Todavía no',tr&&puesto.some(z=>T[z]===tr)?x.porque||`<span lang="en">${esc(tr)}</span> no va con la llave. El verbo queda simple: <b lang="en">${esc(x.en.split(' ')[0])}</b>.`:`Mira la figura «${N[S[k].r][0].toLowerCase()}»: ${N[S[k].r][1]}.`);
+    mal.forEach(k=>puesto[k]=null);dib();alSig();
   }]]);dib();
 },
-escribe(paso){
-  const v=paso.v,S=partes(v.frase),meta=norm(plano(v.frase)),W=meta.split(' ');let tent=0;
-  $('m').innerHTML=`<h1>${paso.rep?'Otra vez, sin mirar':'Escríbela en inglés'}</h1><p class="es">${v.trad}</p><div class="frase" aria-label="Orden: ${S.map(p=>N[p.r][0]).join(', ')}" role="img">${S.map(p=>`<div class="pz ${p.r}">${fig(p.r)}<span class="sr"></span></div>`).join('')}</div><form id="fo"><label for="en">Tu pregunta</label><input id="en" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></form>`;
-  document.querySelectorAll('#m .pz').forEach(x=>x.style.minHeight='0');
-  const rinde=()=>{
-    paso.fallo=true;fallos.add(v.en);$('en').disabled=true;
-    $('m').querySelector('.frase').outerHTML=frase(v.frase);
-    avisa('Era así',`<span lang="en">${esc(plano(v.frase))}</span> Vuelve a salir en un momento.`);
-    let j=cola.findIndex((c,n)=>n>i&&c.t==='lee');if(j<0)j=cola.length-1;
-    cola.splice(Math.min(i+3,j),0,{t:'escribe',v,rep:true});acciones([['Seguir',sigue]]).focus();
-  };
-  const mira=e=>{
-    e&&e.preventDefault();if(paso.ok||$('en').disabled)return;
-    const r=norm($('en').value),w=r.split(' ');
-    if(!r){avisa('Escribe la pregunta','Usa las figuras como guía.');return $('en').focus()}
-    if(r===meta||v.tambien.some(a=>norm(a)===r)){paso.ok=true;$('en').disabled=true;$('m').querySelector('.frase').outerHTML=frase(v.frase);return gana(paso,r===meta?'':`La de la lección es: <span lang="en">${esc(plano(v.frase))}</span>`)}
-    const dif=w.length===W.length?w.map((x,n)=>x===W[n]?-1:n).filter(n=>n>=0):[],letra=dif.length===1&&w[dif[0]]!==v.trampa&&W[dif[0]].length>3&&dist(w[dif[0]],W[dif[0]])<=(W[dif[0]].length>5?2:1);
-    if(letra){avisa('Casi',`Revisa las letras de «${esc(w[dif[0]])}».`);return $('en').focus()}
-    paso.fallo=true;fallos.add(v.en);if(++tent>1)return rinde();
-    const q=S.findIndex(p=>p.r==='k'),k=norm(S[q].t),s=norm(S[q+1].t),kp=w.findIndex(x=>LLAVES.includes(x)),sp=w.indexOf(s);
-    let m;
-    if(w.includes(v.trampa))m=`Con la llave, el verbo queda simple: <span lang="en">${esc(v.en.split(' ')[0])}</span>, no <span lang="en">${v.trampa}</span>.`;
-    else if(kp<0)m='Falta la llave. Va antes de quién.';
-    else if(sp>=0&&kp>sp)m='La llave va antes de quién.';
-    else if(w[kp]!==k)m=`Aquí la llave es <span lang="en">${k}</span>.`;
-    else if(S[0].r==='q'&&!r.startsWith(norm(S[0].t)))m=`Empieza con <span lang="en">${esc(S[0].t)}</span>.`;
-    else m='La llave está bien. Revisa las otras figuras, una por una.';
-    avisa('Todavía no',m+' Tienes otro intento.');$('en').focus();
-  };
-  $('fo').onsubmit=mira;acciones([['No la sé',rinde,1],['Comprobar',mira]]);$('en').focus({preventScroll:true});
+escribe(p,x){
+  const ej=x.frase?[x.frase,x.es]:x.ejemplos[p.e??1],S=partes(ej[0]),meta=norm(plano(ej[0])),MW=meta.split(' '),preg=ej[0].endsWith('?');
+  const otras=preg&&x.tambien||[],vale=r=>suave(r)===suave(meta)||otras.some(a=>suave(a)===suave(r));
+  escrito(p,x,{titulo:p.rep?'Otra vez, sin mirar':'Escríbela en inglés',es:ej[1],guia:siluetas(ej[0]),etiqueta:preg?'Tu pregunta':'Tu frase',llena:frase(ej[0]),meta:plano(ej[0]),vale,MW,
+    porque(w){
+      const ik=S.findIndex(q=>q.r==='k'),kp=w.findIndex(z=>LLAVES.includes(z)),sj=norm(S.find(q=>q.r==='s').t),sp=(' '+w.join(' ')+' ').indexOf(' '+sj+' '),kpos=kp<0?-1:w.slice(0,kp).join(' ').length;
+      if(preg&&x.trampa&&(' '+w.join(' ')+' ').includes(' '+x.trampa+' '))return x.porque||`Con la llave, el verbo queda simple: <span lang="en">${esc(x.en.split(' ')[0])}</span>, no <span lang="en">${esc(x.trampa)}</span>.`;
+      if(S.some(q=>q.r==='n')&&!w.includes('not'))return ik>=0&&kp<0&&LLAVES.includes(norm(S[ik].t))?`Para negar van juntas la llave y not: <span lang="en">${norm(S[ik].t)} not</span>.`:'Falta <span lang="en">not</span>, justo después de la llave.';
+      if(ik>=0){const k=norm(S[ik].t);
+        if(LLAVES.includes(k)){if(kp<0)return preg?'Falta la llave. Va antes de quién.':'Falta la llave: do, does o did.';if(preg&&sp>=0&&kpos>sp)return'La llave va antes de quién.';if(w[kp]!==k&&!(k==='can'||k==='could'))return`Aquí la llave es <span lang="en">${k}</span>.`}
+        else if(!w.includes(k))return`Aquí va <span lang="en">${k}</span> como llave.`;}
+      else if(kp>=0)return'Esta frase no lleva llave.';
+      if(S[0].r==='q'&&!w.join(' ').startsWith(norm(S[0].t)))return`Empieza con <span lang="en">${esc(S[0].t)}</span>.`;
+      return'Revisa las figuras una por una, en orden.';
+    }});
 },
-lee(paso){
-  const q=paso.q,O=mezcla([q.trad,...q.otras]);
-  $('m').innerHTML=`<h1>¿Qué te preguntan?</h1><p>Es una pregunta nueva. Guíate por las figuras.</p>${frase(q.frase)}${O.map((o,n)=>`<button class="op" data-o="${n}">${o}</button>`).join('')}`;
-  $('m').onclick=e=>{
-    const b=e.target.closest('[data-o]');if(!b||paso.ok||cola[i]!==paso)return;paso.ok=true;
-    const bien=O[b.dataset.o]===q.trad;
-    $('m').querySelectorAll('.op').forEach((x,n)=>{x.disabled=true;if(O[n]===q.trad)x.classList.add('si')});
-    if(bien)return gana(paso,q.nota);
-    b.classList.add('no');avisa('Era otra',q.nota);acciones([['Seguir',sigue]]).focus();
-  };
+falta(p,x){
+  const m=norm(x.en),v=r=>[m,m+'s'].includes(r);
+  escrito(p,x,{titulo:'Escribe la palabra que falta',es:x.es+(x.reg?` <span class="tag">(${x.reg.toLowerCase()})</span>`:''),guia:`<p class="ej" lang="en">${hueco(x)}</p><p class="m">${x.ejes}</p>`,etiqueta:'La palabra',llena:`<p class="ej" lang="en">${hueco(x,1)}</p><p class="m">${x.ejes}</p>`,meta:x.en,
+    vale:r=>v(norm(r))||norm(r)===norm(x.ej),MW:m.split(' '),porque:()=>x.par&&norm(x.par)===norm($('en').value)?`Esa es la versión ${x.reg==='Formal'?'cotidiana':'formal'}. Busca la otra.`:`Empieza por «${x.en[0]}» y tiene ${x.en.replace(/ /g,'').length} letras${x.en.includes(' ')?`, en ${x.en.split(' ').length} palabras`:''}.`});
 },
 fin(){
-  $('m').innerHTML=`<h1>Terminaste la lección</h1><p>${primera} de ${total} a la primera.</p>${fallos.size?`<p>Para repasar: <b lang="en">${[...fallos].join(', ')}</b>.</p>`:''}<ul class="lista">${L.verbos.map(v=>`<li><b lang="en">${esc(plano(v.frase))}</b><span class="m">${v.trad}</span></li>`).join('')}</ul>`;
-  acciones([['Repetir la lección',inicio]]);
+  const s=E.ses,h=hoy(),antes=E.dias.includes(h);if(!antes){E.dias.push(h);E.dias.sort((a,b)=>a-b)}
+  const mal=s.mal.map(id=>I[id]),v=s.volver;E.ses=null;guarda();barra(1);
+  muestra(`<h1>${s.tipo==='dia'?'Terminaste por hoy':'Práctica terminada'}</h1><p>${s.ok} de ${s.tot} a la primera.</p>${semana()}<p class="m">${pl(racha(),'día seguido','días seguidos')}</p>${mal.length?`<h2>Para repasar</h2><ul class="lista">${mal.map(x=>`<li><div class="fila"><div><b lang="en">${esc(x.en)}</b><span class="m">${x.es||x.num}</span></div></div></li>`).join('')}</ul>`:''}`);
+  acciones([['Terminar',()=>{history.replaceState(null,'',s.tipo==='dia'?'#/':v);rutea()}]]);
 }};
-function dist(a,b){const d=[...Array(a.length+1)].map((_,x)=>[x]);for(let y=0;y<=b.length;y++)d[0][y]=y;for(let x=1;x<=a.length;x++)for(let y=1;y<=b.length;y++)d[x][y]=Math.min(d[x-1][y]+1,d[x][y-1]+1,d[x-1][y-1]+(a[x-1]!==b[y-1]));return d[a.length][b.length]}
-$('leyc').innerHTML=Object.keys(N).map(r=>`<div class="pz ${r}">${fig(r)}</div><div><b>${N[r][0]}</b><br><span class="m">${N[r][1]}</span></div>`).join('');
-$('ver').onclick=()=>$('ley').showModal();$('cierra').onclick=()=>$('ley').close();
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();instala=e;if(cola[i].t==='portada')pinta()});
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
-retoma()||inicio();
+/* respuesta escrita: dos intentos, "casi" por una letra, y "también vale" */
+function escrito(p,x,o){
+  let tent=0,cerrado=false;
+  muestra(`<h1>${o.titulo}</h1><p class="es">${o.es}</p><div id="gu">${o.guia}</div><form id="fo"><label class="t" for="en">${o.etiqueta}</label><input type="text" id="en" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></form>`);
+  const cierra=()=>{cerrado=true;$('en').disabled=true;$('gu').innerHTML=o.llena};
+  const rinde=()=>{
+    const r=$('en').value.trim();cierra();avisa('Era así',`<span lang="en">${esc(o.meta)}</span>`);
+    const mal=()=>{califica(p,1);otraVez(p);sigue()};
+    const b=acciones([...(r&&tent?[['La mía también vale',()=>{gana(p,2);sigue()},1]]:[]),['Seguir',mal]]);b.focus({preventScroll:true});
+  };
+  const mira=e=>{
+    e&&e.preventDefault();if(cerrado)return;const crudo=$('en').value,r=norm(crudo),w=r.split(' ');
+    if(!r){avisa('Escribe tu respuesta','Usa la guía de arriba.');return $('en').focus()}
+    if(o.vale(crudo)){cierra();return gana(p,tent?2:3,norm(o.meta)===r?'':`En la app: <span lang="en">${esc(o.meta)}</span>`)}
+    const dif=w.length===o.MW.length?w.map((z,k)=>z===o.MW[k]?-1:k).filter(k=>k>=0):[];
+    if(dif.length===1&&w[dif[0]]!==x.trampa&&!Object.values(I).some(i=>i.en===w[dif[0]])&&casi(w[dif[0]],o.MW[dif[0]])){avisa('Casi',`Revisa las letras de «${esc(w[dif[0]])}».`);return $('en').focus()}
+    if(++tent>1)return rinde();
+    avisa('Todavía no',o.porque(w)+' Tienes otro intento.');$('en').focus();
+  };
+  $('fo').onsubmit=mira;acciones([['No la sé',rinde,1],['Comprobar',mira]]);$('en').focus({preventScroll:true});
+}
+
+/* ---------- práctica libre de cifras ---------- */
+const az=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const CIF=[
+{n:'Cientos y miles',d:'De 100 a 999,999',f(){const n=Math.random()<.4?az(101,999):Math.random()<.5?az(1001,9999):az(10,999)*1000+(Math.random()<.5?0:az(1,999));return{c:coma(n),l:letras(n),x:[n*10,Math.floor(n/10)].map(letras)}}},
+{n:'Millones y miles de millones',d:'De 1,000,000 en adelante',f(){const b=Math.random()<.35,n=b?az(1,99)*1e9+az(0,9)*1e8:az(1,999)*1e6+(Math.random()<.6?az(1,999)*1000:0);return{c:coma(n),l:letras(n),x:[b?n/1000:n*1000,n*10].map(letras)}}},
+{n:'Decimales y porcentajes',d:'3.5, 12.75%',f(){const e=az(0,99),k=az(1,2),d=Array.from({length:k},(_,j)=>j===k-1?az(1,9):az(0,9)),p=Math.random()<.6,s=p?'%':'',t=p?' percent':'';const L=(e,d)=>letras(e)+' point '+d.map(z=>U20[z]).join(' ')+t;return{c:e+'.'+d.join('')+s,l:L(e,d),x:[L(e+10,d),L(e,[...d.slice(0,-1),d[k-1]%9+1])]}}},
+{n:'Precios',d:'$4.99, $1,249',f(){if(Math.random()<.5){const a=az(1,99),c=[25,49,50,75,95,99][az(0,5)];return{c:`$${a}.${c}`,l:letras(a)+' '+letras(c),x:[letras(a+(a<90?10:-10))+' '+letras(c),letras(a)+' '+letras(c===99?89:99)]}}const n=az(100,4999);return{c:'$'+coma(n),l:letras(n)+' dollars',x:[letras(n*10)+' dollars',letras(n+100)+' dollars']}}}];
+let ronda;
+const cifraLimpia=s=>s.replace(/[\s$%,]/g,'').replace(/^0+(?=\d)/,'');
+function cifra(){
+  const R=ronda;barra(R.i/R.n);
+  if(R.i>=R.n){muestra(`<h1>Ronda terminada</h1><p>${R.ok} de ${R.n} a la primera.</p>`);return void acciones([['Volver',()=>ve('#/numeros'),1],['Otra ronda',()=>{ronda={...R,i:0,ok:0};cifra()}]])}
+  const q=R.c.f(),sig=()=>{R.i++;cifra()};let err=0,ya=false;
+  const fin=(ok,t)=>{ya=true;if(ok&&!err)R.ok++;avisa(ok?'Correcto':'Era así',t,ok);acciones([['Seguir',sig]]).focus({preventScroll:true})};
+  if(R.i%2){
+    const O=mezcla([q.l,...q.x]);muestra(`<h1>¿Cómo se lee?</h1><p class="verbo" style="font-weight:700">${q.c}</p><div lang="en">${O.map((o,k)=>`<button class="op" data-o="${k}">${o}</button>`).join('')}</div>`);
+    $('m').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||ya)return;const ok=O[b.dataset.o]===q.l;$('m').querySelectorAll('.op').forEach((z,k)=>{z.disabled=true;if(O[k]===q.l)z.classList.add('si')});if(!ok)b.classList.add('no');fin(ok,ok?'':'Léelo por bloques, de coma en coma.')};
+    return;
+  }
+  muestra(`<h1>Escríbelo en cifras</h1><p class="es" lang="en">${q.l}</p><form id="fo"><label class="t" for="en">En cifras</label><input type="text" id="en" inputmode="decimal" autocomplete="off" enterkeyhint="done"></form>`);
+  const mira=e=>{
+    e&&e.preventDefault();if(ya)return;const r=$('en').value.trim();if(!/\d/.test(r)){avisa('Escribe el número','Solo cifras, coma y punto.');return $('en').focus()}
+    const mil=/^\$?\d{1,3}(\.\d{3})+%?$/.test(r),dec=/^\$?\d+,\d{1,2}%?$/.test(r);
+    if(!mil&&!dec&&cifraLimpia(r)===cifraLimpia(q.c)){$('en').disabled=true;return fin(true,q.c)}
+    if(mil||dec){avisa('Cuidado con el punto y la coma',D.regla);return $('en').focus()}
+    if(++err>1){$('en').disabled=true;return fin(false,q.c)}
+    avisa('Todavía no',/million|billion|thousand/.test(q.l)?'Cada palabra grande es una coma: billion, million, thousand. Tienes otro intento.':'Léelo otra vez, parte por parte. Tienes otro intento.');$('en').focus();
+  };
+  $('fo').onsubmit=mira;acciones([['Comprobar',mira]]);$('en').focus({preventScroll:true});
+}
+
+/* ---------- arranque ---------- */
+$('leyc').innerHTML=leyenda();$('ver').onclick=()=>$('ley').showModal();$('cierra').onclick=()=>$('ley').close();$('cno').onclick=()=>$('conf').close();
+$('salir').onclick=()=>{const r=location.hash;ve(r.startsWith('#/cifras')?'#/numeros':'#/')};
+try{E=valida(JSON.parse(localStorage.getItem(CL)))||vacio();localStorage.removeItem('ingles-leccion-1')}catch(e){}
+addEventListener('hashchange',rutea);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instala=e;if(!location.hash||location.hash==='#/')rutea()});
+let diaVisto=hoy();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hoy()!==diaVisto){diaVisto=hoy();if(!/sesion|cifras/.test(location.hash))rutea()}});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+rutea();
 </script></body></html>
