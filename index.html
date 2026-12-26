@@ -71,9 +71,19 @@ a.hoja{display:block;color:inherit;text-decoration:none}
 .ritmo{display:flex;gap:10px}.ritmo button{flex:1;min-height:52px;font:inherit;font-size:20px;font-weight:700;color:inherit;background:var(--hoja);border:2px solid var(--l);border-radius:12px;cursor:pointer}
 .ritmo button[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
 #tl[hidden]{display:none}
+
+.oir{display:flex;gap:10px;margin:10px 0 14px}
+.bo{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:6px 16px;background:var(--hoja);border:2px solid var(--l);border-radius:12px;font-weight:600;cursor:pointer}.bo svg{width:26px;height:26px}
+.oir.gr{margin:18px 0}.oir.gr .bo{min-height:72px;flex:1;justify-content:center;font-size:19px}.oir.gr .bo svg{width:34px;height:34px}
+.bi{display:inline-grid;place-items:center;width:46px;height:46px;padding:0;background:none;border:0;border-radius:50%;cursor:pointer;vertical-align:middle;flex:none}.bi svg{width:28px;height:28px}
+.barra .bi{margin:0 -8px}
+.suena{background:var(--k);border-color:var(--t)}
+button.fila{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}.fila .tx{flex:1;min-width:0}
+select{width:100%;font:inherit;font-weight:600;color:var(--t);background:var(--hoja);border:2px solid var(--m);border-radius:12px;padding:12px;min-height:54px}
+.pasos{padding-left:24px}.pasos li{margin:0 0 8px}
 </style></head><body>
 <div id="app">
-<div class="barra" id="barra" hidden><button class="ay" id="salir">Salir</button><div class="pista" role="progressbar" aria-label="Avance de la sesión" aria-valuemin="0" aria-valuemax="100"><i></i></div><button class="ay" id="ver">Figuras</button></div>
+<div class="barra" id="barra" hidden><button class="ay" id="salir">Salir</button><div class="pista" role="progressbar" aria-label="Avance de la sesión" aria-valuemin="0" aria-valuemax="100"><i></i></div><button class="bi" id="mudo" type="button"></button><button class="ay" id="ver">Figuras</button></div>
 <main id="m"></main>
 <div class="pie" id="pie"><div id="aviso" role="status"></div><div class="acc" id="acc"></div></div>
 <nav id="nav" aria-label="Principal"></nav>
@@ -95,6 +105,8 @@ v:'<path d="M13.2 2.8 5.8 13.400h5L9.800 21.200 18 10.400h-5.400z"/>',
 n:'<circle cx="12" cy="12" r="8"/><path d="M6.4 6.4l11.2 11.2"/>',
 o:'<path d="M4 7.800 12 4l8 3.800v8.400L12 20l-8-3.800zM4 7.800l8 3.800 8-3.800M12 11.600V20"/>',
 x:'<path d="M12 21c4.400-4.400 6.400-7.400 6.400-10.400a6.400 6.400 0 1 0-12.800 0C5.600 13.600 7.600 16.600 12 21z"/><circle cx="12" cy="10.500" r="2.200"/>',
+voz:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>',
+mudo:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M16 9.500l5 5M21 9.500l-5 5"/>',
 c:'<rect x="2.500" y="8.500" width="11" height="7" rx="3.500"/><rect x="10.500" y="8.500" width="11" height="7" rx="3.500"/>',
 hoy:'<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>',
 temas:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',
@@ -144,12 +156,13 @@ const VACIAS='el la los las un una de del en para por a al y o con sin que se'.s
 const parecidas=(a,b)=>{const A=trozos(a);return trozos(b).some(w=>A.includes(w))};
 
 /* ---------- estado guardado ---------- */
-const RITMOS=[5,10,15],CL='ingles-v2',vacio=()=>({v:2,c:{},dias:[],moldes:0,finanzas:false,ritmo:5,quita:[],ses:null});
+const RITMOS=[5,10,15],CL='ingles-v2',vacio=()=>({v:2,c:{},dias:[],moldes:0,finanzas:false,ritmo:5,quita:[],audio:{auto:true,oir:true,lento:false,voz:''},ses:null});
 let E=vacio();
 const valida=g=>{
   if(!g||g.v!==2||typeof g.c!=='object'||!g.c||!Array.isArray(g.dias))return null;
   const n=vacio();for(const[k,c]of Object.entries(g.c))if(I[k]&&c&&['s','d','r','l','u','v','nace'].every(x=>Number.isFinite(c[x]))&&c.s>0)n.c[k]={s:c.s,d:c.d,r:c.r,l:c.l,u:c.u,v:c.v,nace:c.nace};
-  n.dias=[...new Set(g.dias.filter(Number.isInteger))].sort((a,b)=>a-b);n.moldes=Math.min(D.moldes.length,Math.max(0,g.moldes|0));n.finanzas=!!g.finanzas;n.ritmo=RITMOS.includes(g.ritmo)?g.ritmo:5;n.quita=Array.isArray(g.quita)?[...new Set(g.quita.filter(id=>I[id]))]:[];
+  n.dias=[...new Set(g.dias.filter(Number.isInteger))].sort((a,b)=>a-b);n.moldes=Math.min(D.moldes.length,Math.max(0,g.moldes|0));n.finanzas=!!g.finanzas;n.ritmo=RITMOS.includes(g.ritmo)?g.ritmo:5;if(g.audio&&typeof g.audio==='object'){for(const k of ['auto','oir','lento'])if(typeof g.audio[k]==='boolean')n.audio[k]=g.audio[k];if(typeof g.audio.voz==='string')n.audio.voz=g.audio.voz}
+  n.quita=Array.isArray(g.quita)?[...new Set(g.quita.filter(id=>I[id]))]:[];
   const s=g.ses;if(s&&Array.isArray(s.pasos)&&s.pasos.length&&s.pasos.every(p=>p&&P[p.t]&&(!p.id||I[p.id])&&(p.t!=='molde'||D.moldes[p.m]))&&s.i>=0&&s.i<s.pasos.length&&s.pasos[s.i].t!=='fin')n.ses=s;
   return n;
 };
@@ -173,6 +186,37 @@ function repasa(c,g,dia){
 const estado=id=>{const c=E.c[id];return!c?0:c.s<21?1:2},ETI=['Nueva','En repaso','Sabida'];
 const badge=id=>`<span class="est ${estado(id)===2?'sab':''}">${E.quita.includes(id)?'Quitada':ETI[estado(id)]}</span>`;
 
+/* ---------- voz del teléfono ---------- */
+const hayVoz='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+const RARAS=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/;
+const eeuu=v=>/^en[-_]US/i.test(v.lang),voces=()=>hayVoz?speechSynthesis.getVoices().filter(v=>/^en\b|^en_/i.test(v.lang)&&!RARAS.test(v.name)).sort((a,b)=>eeuu(b)-eeuu(a)||b.localService-a.localService):[];
+const vozActual=()=>{const l=voces();return l.find(v=>v.voiceURI===E.audio.voz)||l.find(v=>eeuu(v)&&/Samantha/.test(v.name))||l[0]||null};
+/* palabras que solas se leen distinto, y read en pasado */
+const LEE={close:'to close',live:'to live',use:'to use',record:'to record',minute:'a minute',wind:'the wind','I read the menu.':'I red the menu.'};
+const lee=s=>LEE[s]||s.replace(' / ',', ');
+let turno=0,vivas=[],relojVoz=0,boton=null;
+const apaga=()=>{if(boton)boton.classList.remove('suena');boton=null};
+const calla=()=>{turno++;clearTimeout(relojVoz);apaga();vivas=[];if(hayVoz)speechSynthesis.cancel()};
+function sinVoz(){if(!$('nv'))$('m').insertAdjacentHTML('beforeend','<p id="nv" class="nota">La voz no ha sonado. Espera un momento o mira <a href="#/escuchar">cómo arreglarlo</a>.</p>')}
+function dice(t,lento,b){
+  if(!hayVoz)return;calla();const yo=turno;boton=b||null;if(b)b.classList.add('suena');
+  setTimeout(()=>{
+    if(yo!==turno)return;const v=vozActual(),t0=performance.now();let sono=false;
+    vivas=[].concat(t).map((x,k,l)=>{
+      const u=new SpeechSynthesisUtterance(lee(x));u.lang=v?v.lang.replace('_','-'):'en-US';if(v)u.voice=v;u.rate=lento?.55:E.audio.lento?.75:.95;
+      u.onstart=()=>{if(yo===turno){sono=true;clearTimeout(relojVoz);if($('nv'))$('nv').remove()}};
+      u.onend=()=>{if(yo!==turno)return;if(!sono&&performance.now()-t0<250){clearTimeout(relojVoz);sinVoz()}if(k===l.length-1)apaga()};
+      u.onerror=e=>{if(yo!==turno)return;clearTimeout(relojVoz);apaga();if(!/cancel|interrupt|not-allowed/.test(e.error))sinVoz()};return u});
+    vivas.forEach(u=>speechSynthesis.speak(u));relojVoz=setTimeout(()=>{if(yo===turno)sinVoz()},5000);
+  },80);
+}
+const oir=(t,c='')=>hayVoz?`<div class="oir ${c}"><button type="button" class="bo" data-oye="${esc(t)}">${fig('voz')}Escuchar</button><button type="button" class="bo" data-oye="${esc(t)}" data-lento="1">Despacio</button></div>`:'';
+const oirI=t=>hayVoz?`<button type="button" class="bi" data-oye="${esc(t)}" aria-label="Escuchar: ${esc(t)}">${fig('voz')}</button>`:'';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-oye]');if(b)dice(b.dataset.oye,!!b.dataset.lento,b)});
+/* lo que se oye en cada paso */
+const textoDe=(p,x)=>x.modo==='palabra'?x.ej:x.modo==='verbo'?plano(x.ejemplos[p.t==='arma'||p.t==='oye'?1:p.e??1][0]):x.en;
+const suena=p=>{const x=I[p.id],t=textoDe(p,x);if(p.t==='oye'||!hayVoz)return;if(!$('m').querySelector('.oir'))$('m').insertAdjacentHTML('beforeend',oir(t));if(E.audio.auto)dice(t)};
+
 /* ---------- armar sesiones ---------- */
 const tope=()=>E.ritmo*4;
 const activos=()=>Object.keys(I).filter(id=>(I[id].t!=='f'||E.finanzas)&&!E.quita.includes(id));
@@ -193,14 +237,23 @@ function crea(viejas,nuevas,tipo,volver){
   viejas.forEach(id=>p.push(recuerda(id)));
   nuevas.forEach(id=>{const m=I[id].modo;p.push(...(m==='pregunta'?[{t:'escoge',id},{t:'arma',id}]:m==='verbo'?[{t:'ficha',id},{t:'arma',id}]:m==='numero'?[{t:'ficha',id}]:[{t:'ficha',id},{t:'escoge',id}]))});
   let fin=mezcla(nuevas);if(fin.length>1&&fin[0]===nuevas[nuevas.length-1])fin.push(fin.shift());
-  fin.forEach(id=>p.push(recuerda(id)));p.push({t:'fin'});
+  fin.forEach(id=>p.push(recuerda(id)));
+  if(tipo==='dia'&&hayVoz&&E.audio.oir)mezcla([...viejas,...nuevas].filter(id=>I[id].modo!=='numero')).slice(0,4).forEach(id=>p.push({t:'oye',id,m:(E.c[id]?.r||0)>1?'dicta':'elige'}));
+  p.push({t:'fin'});
   E.ses={pasos:p,i:0,ok:0,tot:0,mal:[],tipo,volver:volver||'#/',nuevas:nuevas.length,viejas:viejas.length};guarda();ve('#/sesion');
 }
 const sesionHoy=extra=>crea(extra?[]:vencidas().slice(0,tope()),elige(extra?5:nuevasHoy()),'dia');
 function practica(ids){
   ids=[...new Set(ids)].filter(id=>!E.quita.includes(id)||ids.length===1);const n=ids.filter(id=>!E.c[id]).slice(0,5),v=ids.filter(id=>E.c[id]).sort((a,b)=>E.c[a].s-E.c[b].s).slice(0,8-n.length);
   const ir=()=>crea(v,n,'practica',location.hash);
+  siLibre(ir);
+}
+function siLibre(ir){
   if(E.ses&&E.ses.i>0)pregunta2('Tienes una sesión a medias','Si empiezas esta práctica, la otra se cierra. Lo que ya respondiste queda guardado.','Empezar práctica',ir);else ir();
+}
+function practicaOir(frases){
+  const l=activos().filter(id=>frases?['verbo','pregunta'].includes(I[id].modo):I[id].modo==='palabra'),ya=mezcla(l.filter(id=>E.c[id])).slice(0,8),ids=[...ya,...elige(300).filter(id=>l.includes(id)).slice(0,8-ya.length)];
+  siLibre(()=>{E.ses={pasos:[...ids.map((id,k)=>({t:'oye',id,m:E.c[id]&&k%2?'dicta':'elige'})),{t:'fin'}],i:0,ok:0,tot:0,mal:[],tipo:'oir',volver:'#/escuchar',nuevas:0,viejas:0};guarda();ve('#/sesion')});
 }
 function califica(paso,g){
   const s=E.ses;if(paso.hecho)return;paso.hecho=1;
@@ -209,21 +262,22 @@ function califica(paso,g){
   if(!paso.rep&&(paso.cal||paso.t==='escribe'||paso.t==='falta'))E.c[paso.id]=repasa(E.c[paso.id],g,hoy());
   guarda();
 }
-const otraVez=paso=>{const s=E.ses;s.pasos.splice(Math.min(s.i+3,s.pasos.length-1),0,{t:paso.t,id:paso.id,e:paso.e,rep:1});guarda()};
+const otraVez=paso=>{const s=E.ses;s.pasos.splice(Math.min(s.i+3,s.pasos.length-1),0,{t:paso.t,id:paso.id,e:paso.e,m:paso.m,rep:1});guarda()};
 
 /* ---------- navegación ---------- */
 const ve=h=>{if(location.hash===h)rutea();else location.hash=h};
 const NAV=[['#/','hoy','Hoy'],['#/temas','temas','Temas'],['#/avance','avance','Avance']];
 let foco=false,instala=null;
+const pintaMudo=()=>{const b=$('mudo');b.hidden=!hayVoz;b.innerHTML=fig(E.audio.auto?'voz':'mudo');b.setAttribute('aria-label',E.audio.auto?'Quitar la voz automática':'Poner la voz automática')};
 function acciones(l){const a=$('acc');a.innerHTML='';l.forEach(([txt,fn,sec])=>{const b=document.createElement('button');b.className=sec?'se':'pr';b.textContent=txt;b.onclick=fn;a.append(b)});pie();return a.lastChild}
 const pie=()=>$('pie').classList.toggle('vacio',!$('acc').firstChild&&!$('aviso').firstChild);
 function avisa(tit,txt='',bien){$('aviso').innerHTML=tit?`<b class="g ${bien?'bien':'mal2'}">${esc(tit)}</b>${txt}`:'';pie()}
-function muestra(html){$('m').onclick=null;$('m').innerHTML=html;avisa('');acciones([]);scrollTo(0,0);const h=$('m').querySelector('h1');if(h&&foco){h.tabIndex=-1;h.focus({preventScroll:true})}foco=true}
+function muestra(html){calla();$('m').onclick=null;$('m').innerHTML=html;avisa('');acciones([]);scrollTo(0,0);const h=$('m').querySelector('h1');if(h&&foco){h.tabIndex=-1;h.focus({preventScroll:true})}foco=true}
 function rutea(){
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   let ruta='';try{ruta=decodeURIComponent(location.hash.replace(/^#\//,''))}catch(e){}const [r,...resto]=ruta.split('/'),a=resto.join('/'),ses=r==='sesion'||r==='cifras';
   if(r==='sesion'&&!E.ses){history.replaceState(null,'','#/');return rutea()}
-  document.body.classList.toggle('fuera',!ses);$('barra').hidden=!ses;$('nav').hidden=ses;
+  document.body.classList.toggle('fuera',!ses);$('barra').hidden=!ses;pintaMudo();$('nav').hidden=ses;
   const act=!r?'#/':r==='avance'?'#/avance':'#/temas';
   $('nav').innerHTML=NAV.map(([h,g,n])=>`<a href="${h}" ${h===act?'aria-current="page"':''}>${fig(g)}${n}</a>`).join('');
   (V[r||'hoy']||V.hoy)(a);
@@ -261,7 +315,7 @@ hoy(){
 },
 temas(){
   const t=(ids)=>`${cuenta(ids)} de ${ids.length} aprendidos`,sv=SIT.flatMap(s=>[...s.palabras,...s.preguntas]);
-  muestra(`<h1>Temas</h1><label class="t" for="bu">Buscar en inglés o español</label><input type="text" id="bu" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><div id="res" role="status"></div><ul class="lista" id="tl">${fila('#/verbos',fig('v'),'Verbos',t(ORD.v))}${fila('#/conectores',fig('c'),'Conectores',t(ORD.c))}${fila('#/situaciones',fig('x'),'Situaciones',t([...new Set(sv)]))}${fila('#/numeros',fig('num'),'Números',t(ORD.n))}${fila('#/finanzas',fig('fin'),'Finanzas',t(ORD.f))}${fila('#/moldes',fig('k'),'Figuras y moldes','Cómo se arma una frase')}</ul>`);
+  muestra(`<h1>Temas</h1><label class="t" for="bu">Buscar en inglés o español</label><input type="text" id="bu" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><div id="res" role="status"></div><ul class="lista" id="tl">${fila('#/verbos',fig('v'),'Verbos',t(ORD.v))}${fila('#/conectores',fig('c'),'Conectores',t(ORD.c))}${fila('#/situaciones',fig('x'),'Situaciones',t([...new Set(sv)]))}${fila('#/numeros',fig('num'),'Números',t(ORD.n))}${fila('#/finanzas',fig('fin'),'Finanzas',t(ORD.f))}${hayVoz?fila('#/escuchar',fig('voz'),'Escuchar','Practicar el oído y ajustar la voz'):''}${fila('#/moldes',fig('k'),'Figuras y moldes','Cómo se arma una frase')}</ul>`);
   const sin=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const busca=()=>{const q=sin($('bu').value.trim());busq=$('bu').value;$('tl').hidden=!!q;if(!q)return void($('res').innerHTML='');
     const pu=id=>{const x=I[id],c=[x.en,x.num||'',...(x.es||'').split(/[,(]/)].map(z=>sin(z).trim());return c.includes(q)?0:c.some(z=>z.startsWith(q))?1:c.some(z=>(' '+z).includes(' '+q))?2:c.some(z=>q.length>2&&z.includes(q))?3:9};
@@ -272,17 +326,17 @@ temas(){
 ver(a){
   const x=I[a];if(!x)return ve('#/temas');if(x.t==='v')return ve(liga(a));
   const v=x.t==='p'||x.t==='q'?['#/situacion/'+x.g,SIT[x.g].n]:x.t==='f'?['#/finanzas','Finanzas']:x.t==='n'?['#/numeros','Números']:['#/conectores','Conectores'];
-  muestra(`${volver(...v)}${x.figura?`<div class="dib" aria-hidden="true">${x.figura}</div>`:''}${x.modo==='pregunta'?`<h1>${x.es}</h1>${frase(x.frase)}`:x.modo==='numero'?`<h1 class="verbo">${x.num}</h1><p class="es" lang="en" style="margin-top:14px">${x.en}</p><p class="nota">${x.nota}</p>`:`<h1 class="verbo" lang="en">${x.en}</h1><p>${x.es}${x.reg?` <span class="tag">(${x.reg.toLowerCase()})</span>`:''}</p><p class="ej" lang="en">${hueco(x,1)}</p><p class="m">${x.ejes}</p>${x.ojo?`<p class="nota">${x.ojo}</p>`:''}`}<p>${badge(a)}</p>${quitar(a)}`);
+  muestra(`${volver(...v)}${x.figura?`<div class="dib" aria-hidden="true">${x.figura}</div>`:''}${x.modo==='pregunta'?`<h1>${x.es}</h1>${frase(x.frase)}${oir(x.en)}`:x.modo==='numero'?`<h1 class="verbo">${x.num}</h1><p class="es" lang="en" style="margin-top:14px">${x.en}</p>${oir(x.en)}<p class="nota">${x.nota}</p>`:`<h1 class="verbo" lang="en">${x.en} ${oirI(x.en)}</h1><p>${x.es}${x.reg?` <span class="tag">(${x.reg.toLowerCase()})</span>`:''}</p><p class="ej" lang="en">${hueco(x,1)}</p><p class="m">${x.ejes}</p>${oir(x.ej)}${x.ojo?`<p class="nota">${x.ojo}</p>`:''}`}<p>${badge(a)}</p>${quitar(a)}`);
   conQuitar(a,()=>V.ver(a));acciones([['Practicar',()=>practica([a])]]);
 },
 verbos(){muestra(`${volver('#/temas','Temas')}<h1>Verbos</h1><ul class="lista">${ORD.v.map(id=>fila('#/verbo/'+encodeURIComponent(I[id].en),I[id].figura,`<span lang="en">${I[id].en}</span>`,I[id].es,badge(id))).join('')}</ul>`)},
 verbo(a){
   const x=I['v:'+a];if(!x)return ve('#/verbos');
-  muestra(`${volver('#/verbos','Verbos')}<div class="dib" aria-hidden="true">${x.figura}</div><h1 class="verbo" lang="en">${x.en}</h1><p>${x.es}<br><span class="m">Pasado: <b lang="en">${x.pasado}</b></span></p>${['Afirmar','Preguntar','Negar'].map((n,k)=>`<h2>${n}</h2>${frase(x.ejemplos[k][0])}<p>${x.ejemplos[k][1]}</p>`).join('')}${x.ojo?`<p class="nota">${x.ojo}</p>`:''}${quitar(x.id)}`);
+  muestra(`${volver('#/verbos','Verbos')}<div class="dib" aria-hidden="true">${x.figura}</div><h1 class="verbo" lang="en">${x.en} ${oirI(x.en)}</h1><p>${x.es}<br><span class="m">Pasado: <b lang="en">${x.pasado}</b></span> ${oirI(x.en==='read'?'red':x.pasado)}</p>${['Afirmar','Preguntar','Negar'].map((n,k)=>`<h2>${n}</h2>${frase(x.ejemplos[k][0])}<p>${x.ejemplos[k][1]}</p>${oir(plano(x.ejemplos[k][0]))}`).join('')}${x.ojo?`<p class="nota">${x.ojo}</p>`:''}${quitar(x.id)}`);
   conQuitar(x.id,()=>V.verbo(a));acciones([['Practicar',()=>practica([x.id])]]);
 },
 conectores(){
-  muestra(`${volver('#/temas','Temas')}<h1>Conectores</h1><p>La misma idea, en versión formal y cotidiana.</p>${D.conectores.map(c=>`<div class="hoja"><b>${c.es}</b><div class="dos">${['formal','informal'].map(r=>`<div><span class="tag">${r==='formal'?'Formal':'Cotidiano'} · ${ETI[estado('c:'+c[r])]}</span><div class="es" lang="en">${c[r]}</div><div lang="en">${c['ej_'+r]}</div></div>`).join('')}</div><p class="m" style="margin:10px 0">${c.ej_es}</p><p class="ch" style="margin:0">${c.ojo}</p></div>`).join('')}`);
+  muestra(`${volver('#/temas','Temas')}<h1>Conectores</h1><p>La misma idea, en versión formal y cotidiana.</p>${D.conectores.map(c=>`<div class="hoja"><b>${c.es}</b><div class="dos">${['formal','informal'].map(r=>`<div><span class="tag">${r==='formal'?'Formal':'Cotidiano'} · ${ETI[estado('c:'+c[r])]}</span><div class="es" lang="en">${c[r]}</div><div lang="en">${c['ej_'+r]} ${oirI(c['ej_'+r])}</div></div>`).join('')}</div><p class="m" style="margin:10px 0">${c.ej_es}</p><p class="ch" style="margin:0">${c.ojo}</p></div>`).join('')}`);
   acciones([['Practicar',()=>practica(ORD.c)]]);
 },
 situaciones(){muestra(`${volver('#/temas','Temas')}<h1>Situaciones</h1><ul class="lista">${SIT.map((s,k)=>{const ids=[...s.palabras,...s.preguntas];return fila('#/situacion/'+k,s.figura,s.n,`${cuenta(ids)} de ${ids.length} aprendidos`)}).join('')}</ul>`)},
@@ -292,7 +346,7 @@ situacion(a){
   acciones([['Practicar',()=>practica([...s.preguntas,...s.palabras])]]);
 },
 numeros(){
-  muestra(`${volver('#/temas','Temas')}<h1>Números</h1><p class="nota">${D.regla}</p><h2>Practicar cifras</h2><ul class="lista">${CIF.map((c,k)=>fila('#/cifras/'+k,fig('num'),c.n,c.d)).join('')}</ul><h2>Cómo se leen</h2><ul class="lista">${ORD.n.map(id=>`<li><div class="fila"><div><b>${I[id].num}</b><span lang="en">${I[id].en}</span><br><span class="m ch">${I[id].nota}</span></div>${badge(id)}</div></li>`).join('')}</ul>`);
+  muestra(`${volver('#/temas','Temas')}<h1>Números</h1><p class="nota">${D.regla}</p><h2>Practicar cifras</h2><ul class="lista">${CIF.map((c,k)=>fila('#/cifras/'+k,fig('num'),c.n,c.d)).join('')}</ul><h2>Cómo se leen</h2><ul class="lista">${ORD.n.map(id=>`<li><div class="fila"><div><b>${I[id].num}</b><span lang="en">${I[id].en}</span><br><span class="m ch">${I[id].nota}</span></div>${oirI(I[id].en)}${badge(id)}</div></li>`).join('')}</ul>`);
 },
 finanzas(){
   muestra(`${volver('#/temas','Temas')}<h1>Finanzas</h1><label class="sw"><input type="checkbox" id="sf" ${E.finanzas?'checked':''}>Incluir finanzas en mi sesión diaria</label><h2>Preguntas</h2>${FIN.preguntas.map(filaPreg).join('')}${FG.map(g=>`<h2>${g.n}</h2><ul class="lista">${g.ids.map(filaPal).join('')}</ul>`).join('')}`);
@@ -300,6 +354,15 @@ finanzas(){
   acciones([['Practicar',()=>practica(ORD.f)]]);
 },
 moldes(){muestra(`${volver('#/temas','Temas')}<h1>Figuras y moldes</h1><p>Cada figura dice qué va en ese lugar.</p><div class="ley">${leyenda()}</div>${D.moldes.map(m=>`<h2>${m.titulo}</h2>${frase(m.antes[0])}<p class="m">${m.antes[1]}</p>${frase(m.despues[0])}<p class="m">${m.despues[1]}</p><p class="nota">${m.nota}</p>`).join('')}`)},
+escuchar(){
+  if(!hayVoz)return void muestra(`${volver('#/temas','Temas')}<h1>Escuchar</h1><p>Este navegador no tiene voz. Abre la app con Chrome.</p>`);
+  const l=voces(),v=vozActual(),b=(k,ic,n,d)=>`<li><button class="fila" data-p="${k}"><span class="e">${fig(ic)}</span><span class="tx"><b>${n}</b><span class="m ch">${d}</span></span></button></li>`;
+  muestra(`${volver('#/temas','Temas')}<h1>Escuchar</h1><ul class="lista">${b(0,'o','Palabras','Oyes una y dices cuál es')}${b(1,'s','Frases','Oyes una frase y la entiendes o la escribes')}${b(2,'num','Cifras y precios','Oyes un número y lo escribes')}</ul><h2>La voz</h2><p class="ej" lang="en" style="margin-top:0">Hello! Where is the station?</p>${oir('Hello! Where is the station?')}${l.length>1?`<label class="t" for="vz">Voz</label><select id="vz">${l.map(z=>`<option value="${esc(z.voiceURI)}" ${z===v?'selected':''}>${esc(z.name)} (${/US/i.test(z.lang)?'Estados Unidos':/GB/i.test(z.lang)?'Reino Unido':esc(z.lang.replace('_','-'))})${z.localService?'':', con internet'}</option>`).join('')}</select>`:''}<p class="t" id="vt" style="font-weight:600;margin:16px 0 6px">Velocidad</p><div class="ritmo" role="group" aria-labelledby="vt"><button data-v="0">Normal</button><button data-v="1">Lenta</button></div><label class="sw" style="margin-top:14px"><input type="checkbox" id="au" ${E.audio.auto?'checked':''}>Leer en voz alta sin que yo toque nada</label><label class="sw"><input type="checkbox" id="oi" ${E.audio.oir?'checked':''}>Incluir ejercicios de escuchar en mi sesión diaria</label><h2>Si no suena</h2><ol class="pasos"><li>Sube el volumen de música y videos.</li><li>En los ajustes del teléfono busca «texto a voz». Está en Accesibilidad; en Samsung, en Administración general.</li><li>Elige el motor de Google y entra a sus ajustes para instalar los datos de voz de inglés de Estados Unidos.</li><li>Cierra la app y vuelve a abrirla.</li></ol><p class="m ch">Con la voz instalada en el teléfono, también suena sin internet.</p>`);
+  const vel=()=>document.querySelectorAll('.ritmo button').forEach(z=>z.setAttribute('aria-pressed',(z.dataset.v==='1')===E.audio.lento));vel();
+  $('m').onclick=e=>{const p=e.target.closest('[data-p]'),z=e.target.closest('[data-v]');if(z){E.audio.lento=z.dataset.v==='1';guarda();vel();dice('Hello! Where is the station?')}else if(p)p.dataset.p==='2'?ve('#/cifras/oir'):practicaOir(p.dataset.p==='1')};
+  if($('vz'))$('vz').onchange=e=>{E.audio.voz=e.target.value;guarda();dice('Hello! Where is the station?')};
+  $('au').onchange=e=>{E.audio.auto=e.target.checked;guarda()};$('oi').onchange=e=>{E.audio.oir=e.target.checked;guarda()};
+},
 avance(){
   const dif=Object.keys(E.c).filter(id=>E.c[id].l>0).sort((a,b)=>E.c[b].l-E.c[a].l||E.c[a].s-E.c[b].s).slice(0,6),r=racha();
   muestra(`<h1>Tu avance</h1><p>${r?pl(r,'día seguido','días seguidos')+'. ':''}${pl(E.dias.length,'día','días')} en total.</p>${semana()}<h2>Lo que llevas</h2>${Object.keys(ORD).map(t=>{const ids=ORD[t],a=ids.filter(i=>estado(i)===1).length,s=ids.filter(i=>estado(i)===2).length;return`<div style="margin:14px 0"><div style="display:flex;justify-content:space-between"><span>${TIPO[t]}</span><span class="m">${a+s} de ${ids.length}</span></div><div class="barrita" aria-hidden="true"><i class="sab" style="width:${s/ids.length*100}%"></i><i style="width:${a/ids.length*100}%"></i></div></div>`}).join('')}<p class="m ch">Amarillo: en repaso. Verde: ya la recuerdas por tres semanas o más.</p>${dif.length?`<h2>Las que más te cuestan</h2><ul class="lista">${dif.map(id=>`<li><div class="fila"><div><b lang="en">${I[id].en}</b><span class="m ch">${I[id].es||I[id].num}</span></div><span class="est">${pl(E.c[id].l,'fallo','fallos')}</span></div></li>`).join('')}</ul>`:''}<h2>Cuántas nuevas al día</h2><div class="ritmo" role="group" aria-label="Nuevas al día">${RITMOS.map(n=>`<button data-r="${n}" aria-pressed="${E.ritmo===n}">${n}</button>`).join('')}</div><p class="m ch" id="rt"></p>${E.quita.length?`<h2>Quitadas</h2><ul class="lista">${E.quita.map(filaCorta).join('')}</ul>`:''}<h2>Copia de seguridad</h2><p>Tu avance está solo en este teléfono. Guarda una copia por si lo cambias.</p><div class="acc"><button class="se" id="exp">Guardar copia</button><button class="se" id="imp">Restaurar</button></div><input type="file" id="arch" accept=".json,application/json" hidden><p id="cop" role="status" class="m" style="margin-top:12px"></p>`);
@@ -315,12 +378,12 @@ avance(){
 sesion(){
   const s=E.ses,p=s.pasos[s.i];barra(s.i/(s.pasos.length-1));P[p.t](p,I[p.id]);guarda();
 },
-cifras(a){const c=CIF[a];if(!c)return ve('#/numeros');ronda={c,i:0,ok:0,n:8};cifra()}
+cifras(a){const c=a==='oir'&&hayVoz?{oir:1,f:()=>CIF[az(0,3)].f()}:CIF[a];if(!c)return ve('#/numeros');ronda={c,i:0,ok:0,n:8};cifra()}
 };
 const leyenda=()=>Object.keys(N).map(r=>`<div class="pz ${r}">${fig(r)}</div><div><b>${N[r][0]}</b><br><span class="m ch">${N[r][1]}</span></div>`).join('');
 const barra=x=>{const b=document.querySelector('.pista'),v=Math.round(x*100);b.firstChild.style.width=v+'%';b.setAttribute('aria-valuenow',v)};
 const sigue=()=>{E.ses.i++;guarda();V.sesion()};
-function gana(paso,g,txt=''){califica(paso,g);avisa('Correcto',txt,true);acciones([['Seguir',sigue]]).focus({preventScroll:true})}
+function gana(paso,g,txt=''){califica(paso,g);suena(paso);avisa('Correcto',txt,true);acciones([['Seguir',sigue]]).focus({preventScroll:true})}
 const hueco=(x,lleno)=>x.ej.replace(new RegExp('\\b'+x.en+'(?=s?\\b)','i'),m=>lleno?`<u>${m}</u>`:'<span class="raya" role="img" aria-label="espacio"></span>');
 
 /* ---------- pasos de la sesión ---------- */
@@ -335,14 +398,15 @@ molde(p){
   }]]);
 },
 ficha(p,x){
-  if(x.modo==='numero')muestra(`<h1 class="verbo">${x.num}</h1><p class="es" lang="en" style="margin-top:14px">${x.en}</p><p class="nota">${x.nota}</p>`);
-  else if(x.modo==='verbo')muestra(`<div class="dib" aria-hidden="true">${x.figura}</div><h1 class="verbo" lang="en">${x.en}</h1><p class="m">${x.es}</p>${frase(x.ejemplos[1][0])}<p class="es">${x.ejemplos[1][1]}</p>${x.ojo?`<p class="nota">${x.ojo}</p>`:''}`);
-  else muestra(`${x.figura?`<div class="dib" aria-hidden="true">${x.figura}</div>`:`<p class="tag">${x.reg}</p>`}<h1 class="verbo" lang="en">${x.en}</h1><p class="m">${x.es}</p><p class="ej" lang="en">${hueco(x,1)}</p><p class="m">${x.ejes}</p>${x.ojo?`<p class="nota">${x.reg==='Formal'?'En una charla se dice':'En algo formal se dice'} <b lang="en">${x.par}</b>. ${x.ojo}</p>`:''}`);
+  if(x.modo==='numero')muestra(`<h1 class="verbo">${x.num}</h1><p class="es" lang="en" style="margin-top:14px">${x.en}</p>${oir(x.en)}<p class="nota">${x.nota}</p>`);
+  else if(x.modo==='verbo')muestra(`<div class="dib" aria-hidden="true">${x.figura}</div><h1 class="verbo" lang="en">${x.en} ${oirI(x.en)}</h1><p class="m">${x.es}</p>${frase(x.ejemplos[1][0])}<p class="es">${x.ejemplos[1][1]}</p>${oir(plano(x.ejemplos[1][0]))}${x.ojo?`<p class="nota">${x.ojo}</p>`:''}`);
+  else muestra(`${x.figura?`<div class="dib" aria-hidden="true">${x.figura}</div>`:`<p class="tag">${x.reg}</p>`}<h1 class="verbo" lang="en">${x.en} ${oirI(x.en)}</h1><p class="m">${x.es}</p><p class="ej" lang="en">${hueco(x,1)}</p><p class="m">${x.ejes}</p>${oir(x.ej)}${x.ojo?`<p class="nota">${x.reg==='Formal'?'En una charla se dice':'En algo formal se dice'} <b lang="en">${x.par}</b>. ${x.ojo}</p>`:''}`);
   $('m').insertAdjacentHTML('beforeend','<div class="ligs"><button class="lig" id="yas">Ya la sé</button><button class="lig" id="nos">No me sirve</button></div>');
   const saca=fn=>{const s=E.ses;fn();s.pasos=s.pasos.filter((q,k)=>k<=s.i||q.id!==p.id);s.nuevas--;sigue()};
   $('yas').onclick=()=>saca(()=>{if(!E.c[p.id])E.c[p.id]=repasa(null,4,hoy())});
   $('nos').onclick=()=>saca(()=>{if(!E.quita.includes(p.id))E.quita.push(p.id)});
   acciones([['Seguir',sigue]]);
+  if(E.audio.auto)dice(x.modo==='numero'?x.en:[x.en,textoDe(p,x)]);
 },
 escoge(p,x){
   let titulo,cuerpo,bien,ops,nota='',en=false;
@@ -356,7 +420,7 @@ escoge(p,x){
     const b=e.target.closest('[data-o]');if(!b||p.hecho)return;const ok=O[b.dataset.o]===bien;
     $('m').querySelectorAll('.op').forEach((q,k)=>{q.disabled=true;if(O[k]===bien)q.classList.add('si')});
     if(ok)return gana(p,3,nota);
-    b.classList.add('no');califica(p,1);if(p.cal||x.modo!=='pregunta')otraVez(p);
+    b.classList.add('no');califica(p,1);suena(p);if(p.cal||x.modo!=='pregunta')otraVez(p);
     avisa('Era otra',nota||(x.modo==='pregunta'?'Fíjate en la primera figura y en el rayo. Ahora la vas a ordenar.':`Aquí va <b lang="en">${esc(bien)}</b>.`));acciones([['Seguir',sigue]]).focus({preventScroll:true});
   };
 },
@@ -399,24 +463,45 @@ escribe(p,x){
       return'Revisa las figuras una por una, en orden.';
     }});
 },
+oye(p,x){
+  const t=textoDe(p,x),es=x.modo==='palabra'?x.es:x.modo==='verbo'?x.ejemplos[1][1]:x.es,no='<button type="button" class="lig" id="nop">Ahora no puedo oír</button>';
+  const deja=()=>{$('nop').onclick=()=>{const s=E.ses;s.pasos=s.pasos.filter((q,k)=>k<s.i||q.t!=='oye');guarda();V.sesion()}};
+  if(p.m==='dicta'){
+    const pal=x.modo==='palabra',m=norm(x.en),meta=pal?m:norm(t),MW=meta.split(' ');
+    escrito(p,x,{titulo:pal?'Escribe la palabra que oyes':'Escribe lo que oyes',es:'',guia:oir(t,'gr')+(pal?`<p class="ej" lang="en">${hueco(x)}</p>`:''),etiqueta:pal?'La palabra':'La frase',llena:`${oir(t,'gr')}<p class="ej" lang="en">${pal?hueco(x,1):esc(t)}</p><p class="m">${pal?x.ejes:es}</p>`,meta:pal?x.en:t,MW,
+      vale:r=>pal?[m,m+'s',norm(x.ej)].includes(norm(r)):norm(r)===meta,
+      porque(w){let k=0;while(k<MW.length&&w[k]===MW[k])k++;return k&&!pal?`Vas bien hasta «${esc(MW.slice(0,k).join(' ').replace(/\bi\b/g,'I'))}». Óyela despacio.`:`Óyela despacio. Empieza por «${esc(MW[0][0])}».`}});
+    $('fo').insertAdjacentHTML('afterend',no);deja();return dice(t);
+  }
+  const otras=x.modo==='verbo'?ORD.v.filter(i=>i!==x.id).map(i=>I[i].ejemplos[1][1]):x.modo==='pregunta'?(x.t==='f'?FIN:SIT[x.g]).preguntas.filter(i=>i!==x.id).map(i=>I[i].frase?I[i].es:I[i].ejemplos[1][1]):(x.t==='c'?ORD.c.filter(i=>I[i].k!==x.k):(x.t==='f'?FIN:SIT[x.g]).palabras).filter(i=>i!==x.id&&!parecidas(I[i].es,x.es)).map(i=>I[i].es);
+  const di=x.modo==='palabra'?x.en:t,O=mezcla([es,...mezcla([...new Set(otras)].filter(z=>z!==es)).slice(0,2)]);
+  muestra(`<h1>¿Qué oíste?</h1>${oir(di,'gr')}<p id="tx" class="ej" lang="en" hidden>${esc(di)}</p>${O.map((o,k)=>`<button class="op" data-o="${k}">${esc(o)}</button>`).join('')}${no}`);deja();
+  $('m').onclick=e=>{
+    const b=e.target.closest('[data-o]');if(!b||p.hecho)return;const ok=O[b.dataset.o]===es;$('nop').hidden=true;$('tx').hidden=false;
+    $('m').querySelectorAll('.op').forEach((q,k)=>{q.disabled=true;if(O[k]===es)q.classList.add('si')});
+    if(ok)return gana(p,3);
+    b.classList.add('no');califica(p,1);otraVez(p);avisa('Era otra','Óyela otra vez mientras la lees.');acciones([['Seguir',sigue]]).focus({preventScroll:true});dice(di);
+  };
+  dice(di);
+},
 falta(p,x){
   const m=norm(x.en),v=r=>[m,m+'s'].includes(r);
   escrito(p,x,{titulo:'Escribe la palabra que falta',es:x.es+(x.reg?` <span class="tag">(${x.reg.toLowerCase()})</span>`:''),guia:`<p class="ej" lang="en">${hueco(x)}</p><p class="m">${x.ejes}</p>`,etiqueta:'La palabra',llena:`<p class="ej" lang="en">${hueco(x,1)}</p><p class="m">${x.ejes}</p>`,meta:x.en,
     vale:r=>v(norm(r))||norm(r)===norm(x.ej),MW:m.split(' '),porque:()=>x.par&&norm(x.par)===norm($('en').value)?`Esa es la versión ${x.reg==='Formal'?'cotidiana':'formal'}. Busca la otra.`:`Empieza por «${x.en[0]}» y tiene ${x.en.replace(/ /g,'').length} letras${x.en.includes(' ')?`, en ${x.en.split(' ').length} palabras`:''}.`});
 },
 fin(){
-  const s=E.ses,h=hoy(),antes=E.dias.includes(h);if(!antes){E.dias.push(h);E.dias.sort((a,b)=>a-b)}
+  const s=E.ses,h=hoy(),antes=E.dias.includes(h);if(!antes&&(s.tot||s.tipo!=='oir')){E.dias.push(h);E.dias.sort((a,b)=>a-b)}
   const mal=s.mal.map(id=>I[id]),v=s.volver;E.ses=null;guarda();barra(1);
-  muestra(`<h1>${s.tipo==='dia'?'Terminaste por hoy':'Práctica terminada'}</h1><p>${s.ok} de ${s.tot} a la primera.</p>${semana()}<p class="m">${pl(racha(),'día seguido','días seguidos')}</p>${mal.length?`<h2>Para repasar</h2><ul class="lista">${mal.map(x=>`<li><div class="fila"><div><b lang="en">${esc(x.en)}</b><span class="m">${x.es||x.num}</span></div></div></li>`).join('')}</ul>`:''}`);
+  muestra(`<h1>${s.tipo==='dia'?'Terminaste por hoy':'Práctica terminada'}</h1>${s.tot?`<p>${s.ok} de ${s.tot} a la primera.</p>`:''}${semana()}<p class="m">${pl(racha(),'día seguido','días seguidos')}</p>${mal.length?`<h2>Para repasar</h2><ul class="lista">${mal.map(x=>`<li><div class="fila"><div><b lang="en">${esc(x.en)}</b><span class="m">${x.es||x.num}</span></div></div></li>`).join('')}</ul>`:''}`);
   acciones([['Terminar',()=>{history.replaceState(null,'',s.tipo==='dia'?'#/':v);rutea()}]]);
 }};
 /* respuesta escrita: dos intentos, "casi" por una letra, y "también vale" */
 function escrito(p,x,o){
   let tent=0,cerrado=false;
-  muestra(`<h1>${o.titulo}</h1><p class="es">${o.es}</p><div id="gu">${o.guia}</div><form id="fo"><label class="t" for="en">${o.etiqueta}</label><input type="text" id="en" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></form>`);
-  const cierra=()=>{cerrado=true;$('en').disabled=true;$('gu').innerHTML=o.llena};
+  muestra(`<h1>${o.titulo}</h1>${o.es?`<p class="es">${o.es}</p>`:''}<div id="gu">${o.guia}</div><form id="fo"><label class="t" for="en">${o.etiqueta}</label><input type="text" id="en" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></form>`);
+  const cierra=()=>{cerrado=true;if($('nop'))$('nop').hidden=true;$('en').disabled=true;$('gu').innerHTML=o.llena};
   const rinde=()=>{
-    const r=$('en').value.trim();cierra();avisa('Era así',`<span lang="en">${esc(o.meta)}</span>`);
+    const r=$('en').value.trim();cierra();suena(p);avisa('Era así',`<span lang="en">${esc(o.meta)}</span>`);
     const mal=()=>{califica(p,1);otraVez(p);sigue()};
     const b=acciones([...(r&&tent?[['La mía también vale',()=>{gana(p,2);sigue()},1]]:[]),['Seguir',mal]]);b.focus({preventScroll:true});
   };
@@ -438,35 +523,39 @@ const CIF=[
 {n:'Cientos y miles',d:'De 100 a 999,999',f(){const n=Math.random()<.4?az(101,999):Math.random()<.5?az(1001,9999):az(10,999)*1000+(Math.random()<.5?0:az(1,999));return{c:coma(n),l:letras(n),x:[n*10,Math.floor(n/10)].map(letras)}}},
 {n:'Millones y miles de millones',d:'De 1,000,000 en adelante',f(){const b=Math.random()<.35,n=b?az(1,99)*1e9+az(0,9)*1e8:az(1,999)*1e6+(Math.random()<.6?az(1,999)*1000:0);return{c:coma(n),l:letras(n),x:[b?n/1000:n*1000,n*10].map(letras)}}},
 {n:'Decimales y porcentajes',d:'3.5, 12.75%',f(){const e=az(0,99),k=az(1,2),d=Array.from({length:k},(_,j)=>j===k-1?az(1,9):az(0,9)),p=Math.random()<.6,s=p?'%':'',t=p?' percent':'';const L=(e,d)=>letras(e)+' point '+d.map(z=>U20[z]).join(' ')+t;return{c:e+'.'+d.join('')+s,l:L(e,d),x:[L(e+10,d),L(e,[...d.slice(0,-1),d[k-1]%9+1])]}}},
-{n:'Precios',d:'$4.99, $1,249',f(){if(Math.random()<.5){const a=az(1,99),c=[25,49,50,75,95,99][az(0,5)];return{c:`$${a}.${c}`,l:letras(a)+' '+letras(c),x:[letras(a+(a<90?10:-10))+' '+letras(c),letras(a)+' '+letras(c===99?89:99)]}}const n=az(100,4999);return{c:'$'+coma(n),l:letras(n)+' dollars',x:[letras(n*10)+' dollars',letras(n+100)+' dollars']}}}];
+{n:'Precios',d:'$4.99, $1,249',f(){if(Math.random()<.5){const a=az(1,99),c=[25,49,50,75,95,99][az(0,5)];return{c:`$${a}.${c}`,l:letras(a)+' '+letras(c),o:`${letras(a)} dollar${a>1?'s':''} and ${letras(c)} cents`,x:[letras(a+(a<90?10:-10))+' '+letras(c),letras(a)+' '+letras(c===99?89:99)]}}const n=az(100,4999);return{c:'$'+coma(n),l:letras(n)+' dollars',x:[letras(n*10)+' dollars',letras(n+100)+' dollars']}}}];
 let ronda;
 const cifraLimpia=s=>s.replace(/[\s$%,]/g,'').replace(/^0+(?=\d)/,'');
 function cifra(){
   const R=ronda;barra(R.i/R.n);
-  if(R.i>=R.n){muestra(`<h1>Ronda terminada</h1><p>${R.ok} de ${R.n} a la primera.</p>`);return void acciones([['Volver',()=>ve('#/numeros'),1],['Otra ronda',()=>{ronda={...R,i:0,ok:0};cifra()}]])}
+  if(R.i>=R.n){muestra(`<h1>Ronda terminada</h1><p>${R.ok} de ${R.n} a la primera.</p>`);return void acciones([['Volver',()=>ve(R.c.oir?'#/escuchar':'#/numeros'),1],['Otra ronda',()=>{ronda={...R,i:0,ok:0};cifra()}]])}
   const q=R.c.f(),sig=()=>{R.i++;cifra()};let err=0,ya=false;
   const fin=(ok,t)=>{ya=true;if(ok&&!err)R.ok++;avisa(ok?'Correcto':'Era así',t,ok);acciones([['Seguir',sig]]).focus({preventScroll:true})};
-  if(R.i%2){
+  if(R.i%2&&!R.c.oir){
     const O=mezcla([q.l,...q.x]);muestra(`<h1>¿Cómo se lee?</h1><p class="verbo" style="font-weight:700">${q.c}</p><div lang="en">${O.map((o,k)=>`<button class="op" data-o="${k}">${o}</button>`).join('')}</div>`);
     $('m').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||ya)return;const ok=O[b.dataset.o]===q.l;$('m').querySelectorAll('.op').forEach((z,k)=>{z.disabled=true;if(O[k]===q.l)z.classList.add('si')});if(!ok)b.classList.add('no');fin(ok,ok?'':'Léelo por bloques, de coma en coma.')};
     return;
   }
-  muestra(`<h1>Escríbelo en cifras</h1><p class="es" lang="en">${q.l}</p><form id="fo"><label class="t" for="en">En cifras</label><input type="text" id="en" inputmode="decimal" autocomplete="off" enterkeyhint="done"></form>`);
+  const voz=q.o||q.l;muestra(`<h1>${R.c.oir?'Escribe el número que oyes':'Escríbelo en cifras'}</h1>${R.c.oir?oir(voz,'gr'):`<p class="es" lang="en">${q.l}</p>`}<form id="fo"><label class="t" for="en">En cifras</label><input type="text" id="en" inputmode="decimal" autocomplete="off" enterkeyhint="done"></form>`);
+  const leido=R.c.oir?`<br><span lang="en">${voz}</span>`:'';if(R.c.oir)dice(voz);
   const mira=e=>{
     e&&e.preventDefault();if(ya)return;const r=$('en').value.trim();if(!/\d/.test(r)){avisa('Escribe el número','Solo cifras, coma y punto.');return $('en').focus()}
     const mil=/^\$?\d{1,3}(\.\d{3})+%?$/.test(r),dec=/^\$?\d+,\d{1,2}%?$/.test(r);
-    if(!mil&&!dec&&cifraLimpia(r)===cifraLimpia(q.c)){$('en').disabled=true;return fin(true,q.c)}
+    if(!mil&&!dec&&cifraLimpia(r)===cifraLimpia(q.c)){$('en').disabled=true;return fin(true,q.c+leido)}
     if(mil||dec){avisa('Cuidado con el punto y la coma',D.regla);return $('en').focus()}
-    if(++err>1){$('en').disabled=true;return fin(false,q.c)}
-    avisa('Todavía no',/million|billion|thousand/.test(q.l)?'Cada palabra grande es una coma: billion, million, thousand. Tienes otro intento.':'Léelo otra vez, parte por parte. Tienes otro intento.');$('en').focus();
+    if(++err>1){$('en').disabled=true;if(R.c.oir)dice(voz);return fin(false,q.c+leido)}
+    avisa('Todavía no',R.c.oir?'Óyelo despacio. Tienes otro intento.':/million|billion|thousand/.test(q.l)?'Cada palabra grande es una coma: billion, million, thousand. Tienes otro intento.':'Léelo otra vez, parte por parte. Tienes otro intento.');$('en').focus();
   };
   $('fo').onsubmit=mira;acciones([['Comprobar',mira]]);$('en').focus({preventScroll:true});
 }
 
 /* ---------- arranque ---------- */
 $('leyc').innerHTML=leyenda();$('ver').onclick=()=>$('ley').showModal();$('cierra').onclick=()=>$('ley').close();$('cno').onclick=()=>$('conf').close();
-$('salir').onclick=()=>{const r=location.hash;ve(r.startsWith('#/cifras')?'#/numeros':'#/')};
+$('salir').onclick=()=>{const r=location.hash;ve(r==='#/cifras/oir'?'#/escuchar':r.startsWith('#/cifras')?'#/numeros':'#/')};
 try{E=valida(JSON.parse(localStorage.getItem(CL)))||vacio();localStorage.removeItem('ingles-leccion-1')}catch(e){}
+$('mudo').onclick=()=>{E.audio.auto=!E.audio.auto;if(!E.audio.auto)calla();guarda();pintaMudo()};
+if(hayVoz){let n=voces().length;speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>{const m=voces().length;if(m!==n&&location.hash==='#/escuchar'&&!vivas.length)rutea();n=m})}
+addEventListener('pagehide',calla);document.addEventListener('visibilitychange',()=>{if(document.hidden)calla()});
 addEventListener('hashchange',rutea);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instala=e;if(!location.hash||location.hash==='#/')rutea()});
 let diaVisto=hoy();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hoy()!==diaVisto){diaVisto=hoy();if(!/sesion|cifras/.test(location.hash))rutea()}});
