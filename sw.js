@@ -1,5 +1,5 @@
 // Con internet: la versión más nueva. Sin internet o con señal muy lenta (3 s): la última guardada.
-const CAJA = 'ingles-v2';
+const CAJA = 'ingles-v3';
 const BASE = ['./', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CAJA).then(c => c.addAll(BASE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('ingles-') && k !== CAJA).map(k => caches.delete(k)))).then(() => self.clients.claim())));
